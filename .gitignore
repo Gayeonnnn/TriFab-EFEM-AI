@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.bak*
+.venv/
+program/output/
+program/models/*.json
+*.exe
+*.zip
+.ipynb_checkpoints/

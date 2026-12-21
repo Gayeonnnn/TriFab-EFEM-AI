@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriFab · EFEM Configurator</title>
+<link rel="icon" href="assets/trifab_mark.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
+</script>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="assets/trifab_logo_t.png" alt="TriFab">
+  <div class="sep"></div>
+  <div class="title">
+    <div class="t1">EFEM Configurator</div>
+    <div class="t2">ATM Robot · LPM Unit 설계 · 검증 · STEP 자동 생성 &nbsp;|&nbsp; ISSG Oxidation Cluster</div>
+  </div>
+  <div class="grow"></div>
+  <div class="camp"><span>첨단AX 반도체장비 카티아설계·해석 AI 캠프 1회차</span><b>1차 프로젝트 · 3조 TriFab</b></div>
+  <div class="chip" id="engineChip"><span class="dot"></span><span id="engineText">엔진 연결 중</span></div>
+  <div class="chip ghost" id="verChip">v-</div>
+  <button class="btn ghost" id="btnFolder" title="STEP·로그가 저장되는 output 폴더">출력 폴더</button>
+</header>
+
+<div class="flow" id="flowBar">
+  <div class="fsteps">
+    <button class="fstep on" data-go="1"><i>1</i><span>배치·검증</span><em id="fs1">-</em></button><b class="fsep">›</b>
+    <button class="fstep" data-go="2"><i>2</i><span>구조해석·자동 보강</span><em id="fs2">미실행</em></button><b class="fsep">›</b>
+    <button class="fstep" data-go="3"><i>3</i><span>출력·AI·기록</span><em id="fs3">미생성</em></button>
+  </div>
+  <div class="fwarn" id="fWarn"></div>
+</div>
+<div class="wrap">
+  <aside class="left">
+    <div class="stg on" data-st="1">
+      <section class="card">
+        <div class="card-h"><span>설계 변수</span><span class="sub">값을 바꾸면 3D와 검증이 바로 바뀝니다 · 이름에 마우스를 올리면 설명</span></div>
+        <div id="paramList"></div>
+        <details class="adv"><summary>고급 설정<small>LPM 간격 · 얼라이너 · 로봇 위치 · EFEM 깊이 · 여유 간격</small></summary><div id="advList"></div></details>
+        <div class="rec" id="recBox" hidden></div>
+      </section>
+      <button class="btn primary wide nextb" data-go="2">다음: ② 구조해석 →</button>
+    </div>
+    <div class="stg" data-st="2">
+      <section class="card">
+        <div class="card-h"><span>해석 조건</span><span class="sub">지금 배치의 EFEM 프레임을 3D 보 모델로 해석합니다</span></div>
+        <div class="pgroup first"><b>하중</b></div>
+        <div class="fem-grid">
+          <label>FFU 무게<input type="number" id="fmFfu" value="70" min="0"><em>kg</em></label>
+          <label>ATM 로봇 무게<input type="number" id="fmRob" value="70" min="0"><em>kg</em></label>
+          <label>로봇 동작 하중<input type="number" id="fmForce" value="100" min="0"><em>N</em></label>
+          <label>LPM 하중 (1대)<input type="number" id="fmLpm" value="0" min="0"><em>kg</em></label>
+        </div>
+        <div class="pgroup"><b>판정 기준</b></div>
+        <div class="fem-grid crit-grid">
+          <label>FFU 변위<input type="number" id="fmCF" value="1.0" step="0.1" min="0"><em>mm</em></label>
+          <label>로봇 변위<input type="number" id="fmCR" value="0.1" step="0.01" min="0"><em>mm</em></label>
+          <label>허용 응력<input type="number" id="fmSA" value="70" step="5" min="1"><em>MPa</em></label>
+          <label title="1차 고유진동수 ≥ 10 Hz: 팀 설정 목표 (공개 규격 출처 없음). 참고: ABB 로봇 제품 매뉴얼의 설치 기초 최소 공진 주파수 22 Hz (IRB 920 3HAC075721-001, IRB 1200 3HAC046983-001). 로봇+기초 기준이라 EFEM 프레임 1차 모드와 직접 비교는 안 됨.">1차 진동수 ≥<input type="number" id="fmCQ" value="10" step="1" min="0"><em>Hz</em></label>
+        </div>
+        <details class="adv"><summary>고급 설정<small>프로파일 · 패널 두께 · 자중 · 보강 후보</small></summary>
+          <div class="fem-row"><span>프레임 프로파일</span><div class="fem-seg" id="fmProf"><button data-v="30x30" class="on">30×30</button><button data-v="40x40">40×40</button></div></div>
+          <div class="fem-grid g3" style="margin-top:8px">
+            <label>정면 패널<input type="number" id="fmTF" value="10" step="0.5" min="0"><em>mm</em></label>
+            <label>측면·후면<input type="number" id="fmTS" value="3" step="0.5" min="0"><em>mm</em></label>
+            <label>상부 패널<input type="number" id="fmTT" value="3" step="0.5" min="0"><em>mm</em></label>
+          </div>
+          <div class="fem-row"><label class="check"><input type="checkbox" id="fmSW" checked> 프레임·패널 자중 포함</label></div>
+          <div class="crit-sub">자동 보강 후보</div>
+          <div id="fmCands"></div>
+          <div class="fem-row"><span>목표</span><select id="fmGoal"><option value="weight">무게 대비 개선 (기준 만족하면 멈춤)</option><option value="disp">변위 최소 (반복 횟수까지)</option></select></div>
+          <div class="fem-row"><span>최대 반복</span><input type="number" id="fmIter" value="8" min="1" max="8"></div>
+          <div class="help crit-help">폭·높이 1380·1900은 팀 하우징 고정. 패널은 무게로만 반영. FFU 70 kg = 팀 하중 기준, 로봇 70 kg = 팀 MIDAS 값, LPM은 자체 캐스터라 0 (가정). 기본 판정값은 팀원 프로그램 값.</div>
+        </details>
+        <div class="fem-btns" style="margin:12px 0 0"><button class="btn primary" id="fmRun">구조해석</button><button class="btn primary" id="fmReinf">자동 보강</button></div>
+      </section>
+      <section class="card">
+        <div class="card-h"><span>내보내기</span><span class="sub">지금 해석 조건 · 자동 보강 결과 기준</span></div>
+        <div class="btn2 two ex-grid"><button class="btn ghost" data-ex="bom">BOM 엑셀</button><button class="btn ghost" data-ex="catia">CATIA 디자인 테이블</button><button class="btn ghost" data-ex="nfx">NFX 검증용 CSV</button><button class="btn ghost" data-ex="report">결과 보고서</button></div>
+        <div id="fmFiles" class="fem-files"></div>
+      </section>
+      <button class="btn primary wide nextb" data-go="3">다음: ③ STEP 출력 →</button>
+    </div>
+    <div class="stg" data-st="3">
+    <section class="card">
+      <div class="card-h"><span>STEP 파일 생성</span></div>
+      <div class="pgroup first"><b>저장할 부품</b></div>
+      <div class="fem-seg stp-seg" id="spPreset"><button data-v="all" class="on">전체</button><button data-v="frame">알루미늄 프로파일만</button><button data-v="custom">직접 선택</button></div>
+      <div class="sp-list" id="spList" hidden></div>
+      <label class="check"><input type="checkbox" id="cbCluster"> ISSG 클러스터까지 포함 (파일 커짐)</label>
+      <button class="btn primary wide" id="btnStep">STEP 생성</button>
+      <div class="joblog" id="jobLog"></div>
+      <a class="btn ok wide" id="dlLink" hidden download>STEP 다운로드</a>
+    </section>
+    <section class="card">
+      <div class="card-h"><span>파트리스트</span></div>
+      <p class="hint">팀 BOM에서 지금 구성(LPM 대수·얼라이너 유무)에 맞춰 수량을 계산합니다. 엑셀은 팀 BOM과 같은 양식(요약 + 장비별 가공/구매 탭, A3 인쇄)으로 대수만 바꿔 내려받습니다.</p>
+      <div class="btn2 two"><button class="btn ghost" id="plShow">화면에 보기</button><button class="btn ghost" id="plXlsx">엑셀 (팀 BOM 양식)</button></div>
+      <a class="btn ok wide" id="plLink" hidden download>파트리스트 다운로드</a>
+    </section>
+    <section class="card">
+      <div class="card-h"><span>AI 학습 데이터셋</span></div>
+      <p class="hint"><b>AI 학습용 문제집 만들기.</b> 변수 7개(리치·Z·트윈척·받침대·LPM 배치·로드포트 높이·얼라이너)를 무작위로 n건 조합해 이 프로그램이 검증·구조해석을 자동으로 풀고, 문제(변수)와 정답(결과)을 dataset.csv로 저장합니다. 이 파일로 엘리스 GPU에서 AI를 학습시키면 'AI 예측' 탭에서 쓸 수 있습니다. 설계 결과에는 영향이 없습니다.</p>
+      <div class="dsrow"><label>건수 <input type="number" id="dsN" value="1000" min="10" max="20000" step="100"></label>
+        <button class="btn primary" id="dsGo" title="AI 학습용 문제집 생성: 변수 조합 n건을 자동 계산해 dataset.csv로 저장 → 엘리스에서 학습">데이터셋 만들기</button></div>
+      <div class="dsprog" id="dsProg" hidden><div class="sm-bar"><i id="dsFill"></i></div><div class="dstext" id="dsText"></div>
+        <button class="btn ghost small" id="dsStop" style="display:none">중지</button></div>
+      <a class="btn ok wide" id="dsLink" hidden download>dataset.csv 다운로드</a>
+    </section>
+    <details class="adv card">
+      <summary>고정값</summary>
+      <div class="fixed">
+        <div><span>로드포트</span><b>2대 (EP01-LPM-000)</b></div>
+        <div><span>FFU</span><b>EP01-FFU-000 1175 × 650</b></div>
+        <div><span>ATM 로봇</span><b>ATM_R9_ASSY_v3 (팀 모델)</b></div>
+        <div><span>얼라이너</span><b>wafer aligner assy final</b></div>
+        <div><span>공정 설비</span><b>ISSG v24 fix4 클러스터</b></div>
+      </div>
+    </details>
+    </div>
+  </aside>
+
+  <main class="view">
+    <div id="viewport"></div>
+    <div class="vt-left">
+      <button class="vbtn" data-view="iso">전체</button>
+      <button class="vbtn" data-view="efem">EFEM</button>
+      <button class="vbtn" data-view="top">위</button>
+      <button class="vbtn" data-view="front">정면</button>
+    </div>
+    <div class="vt-panel closed" id="vtPanel">
+      <div class="vt-h" id="vtHead">표시 설정 <span>▾</span></div>
+      <div class="vt-body">
+        <div class="seg" data-k="panels"><span>EFEM 패널</span><div><button data-m="show">보임</button><button data-m="trans">투명</button><button data-m="hide">숨김</button></div></div>
+        <div class="seg" data-k="ffu"><span>FFU</span><div><button data-m="show">보임</button><button data-m="trans">투명</button><button data-m="hide">숨김</button></div></div>
+        <div class="seg" data-k="cover"><span>클러스터 커버</span><div><button data-m="show">보임</button><button data-m="trans">투명</button><button data-m="hide">숨김</button></div></div>
+        <div class="seg" data-k="lids"><span>챔버 뚜껑</span><div><button data-m="show">보임</button><button data-m="trans">투명</button><button data-m="hide">숨김</button></div></div>
+        <div class="tgs">
+          <label class="tg"><input type="checkbox" id="tgDims" checked><span>주요 치수</span></label>
+          <label class="tg"><input type="checkbox" id="tgLabels" checked><span>라벨</span></label>
+          <label class="tg"><input type="checkbox" id="tgEnvelope"><span>로봇 작업영역</span></label>
+          <label class="tg"><input type="checkbox" id="tgPip" checked><span>웨이퍼 확대</span></label>
+          <label class="tg"><input type="checkbox" id="tgFlow" checked><span>유체 흐름</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="pip" id="pip"><div class="pip-h"><b>웨이퍼 확대</b><span id="pipInfo">FOUP 1</span></div><div class="pip-flow" id="pipFlow"></div></div>
+    <div class="watermark">TriFab · 3조 &nbsp;|&nbsp; 첨단AX 반도체장비 카티아설계·해석 AI 캠프 1회차 · 1차 프로젝트</div>
+    <div class="loading" id="loading"><img src="assets/trifab_logo_t.png" alt="TriFab" class="load-logo"><div class="load-camp">첨단AX 반도체장비 카티아설계·해석 AI 캠프 1회차 · 1차 프로젝트 · 3조 TriFab</div><div class="spin"></div><div id="loadText">3D 모델 불러오는 중…</div></div>
+    <div class="calcbusy" id="calcBusy" hidden><div class="spin sm"></div><div class="cb-txt"><b id="cbTitle">배치 다시 계산 중</b><span id="cbSub">약 1초</span></div><div class="cb-bar"><i id="cbFill"></i></div></div>
+    <div class="simbar">
+      <button class="pbtn" id="btnPlay" title="재생/일시정지">▶</button>
+      <button class="pbtn" id="btnRestart" title="처음부터">⟲</button>
+      <select id="selSpeed" title="재생 속도">
+        <option value="1">×1</option><option value="5">×5</option><option value="10" selected>×10</option><option value="20">×20</option><option value="40">×40</option>
+      </select>
+      <select id="selRecipe" title="ISSG 레시피">
+        <option value="1">레시피 1 · 3 nm</option><option value="2">레시피 2 · 6 nm</option>
+      </select>
+      <select id="selChamber" title="공정 챔버">
+        <option value="0">ISSG 1·2·3 순환</option><option value="1">ISSG 1</option><option value="2">ISSG 2</option><option value="3">ISSG 3</option>
+      </select>
+      <div class="tl" id="timeline"><div class="tl-fill" id="tlFill"></div><div class="tl-marks" id="tlMarks"></div></div>
+      <div class="clock"><b id="simStep">대기</b><span id="simTime">0.0 s</span></div>
+    </div>
+  </main>
+
+  <aside class="right">
+    <div class="stg on" data-st="1">
+    <div class="tabs">
+      <button class="tab on" data-tab="check">검증</button>
+      <button class="tab" data-tab="dims">배치·치수</button>
+      <button class="tab" data-tab="hmi">공정 HMI</button>
+    </div>
+    <div class="pane on" id="pane-check">
+      <div class="summary" id="sumBox"></div>
+      <div id="checkList"></div>
+    </div>
+    <div class="pane" id="pane-dims"><div id="dimList"></div></div>
+    <div class="pane" id="pane-hmi">
+      <div class="hmi-head">
+        <div class="hmi-tile"><span>웨이퍼</span><b id="hmiWafer">#1</b></div>
+        <div class="hmi-tile"><span>위치</span><b id="hmiWhere">FOUP1</b></div>
+        <div class="hmi-tile"><span>온도</span><b id="hmiTemp">25 ℃</b></div>
+        <div class="hmi-tile"><span>압력</span><b id="hmiPres">760 Torr</b></div>
+      </div>
+      <canvas id="tempChart" width="340" height="150"></canvas>
+      <div class="gas" id="gasBox"></div>
+      <div class="steps" id="stepList"></div>
+      <div class="note" id="procNote"></div>
+    </div>
+    </div>
+    <div class="stg" data-st="2">
+      <div id="fmResult"><div class="empty">왼쪽 <b>구조해석</b> 또는 <b>자동 보강</b>을 누르면 결과가 여기에 나옵니다.</div></div>
+      <div class="fem-card"><h4>3D 표시</h4>
+        <div class="fem-row"><label class="check"><input type="checkbox" id="fmShow" checked> 해석 결과를 3D 화면에 표시</label></div>
+        <div class="fem-row"><span>보기</span><div class="fem-seg" id="fmBA"><button data-v="before">보강 전</button><button data-v="after" class="on">보강 후</button></div></div>
+        <div class="fem-row"><span>변형 배율</span><input type="range" id="fmScale" min="0" max="200" value="50"><b id="fmScaleV">×50</b></div>
+        <div class="fem-legend"><i style="background:#2563eb"></i>낮음<i style="background:#16a34a"></i><i style="background:#eab308"></i><i style="background:#dc2626"></i>허용 응력 <span id="fmSAv">70</span> MPa</div>
+      </div>
+      <details class="adv card" id="nxDet" open><summary>NFX 대조<small>같은 케이스를 NFX로 풀어 빔 모델과 비교 · 정확도 기록</small></summary>
+        <ol class="nfx-how"><li>아래 <b>NFX 검증용 CSV</b>로 절점·요소·하중·경계조건과 결과 기입표를 내보냅니다.</li><li>NFX에서 같은 조건으로 선형 정적 + 모드 해석을 돌립니다.</li><li>결과를 직접 적거나 CSV(기입표 또는 NFX 결과표)를 불러와 비교하고 기록을 저장합니다.</li></ol>
+        <div class="fem-row"><span>비교 단계</span><div class="fem-seg" id="nxStage"><button data-v="before">보강 전</button><button data-v="after" class="on">보강 후</button></div>
+          <input id="nxCase" class="nx-case" placeholder="케이스 이름 (예: caster6 기본)"></div>
+        <table class="nfx-tab" id="nxTab"></table>
+        <div class="fem-btns" style="margin-top:8px"><label class="btn ghost nx-file">CSV 불러오기<input type="file" id="nxFile" accept=".csv,.txt" hidden></label><button class="btn primary" id="nxSave">대조 기록 저장</button></div>
+        <details class="nfx-bc"><summary>하중·경계조건 (NFX 내보내기와 같은 값)</summary><div id="nxBC"></div></details>
+        <div id="nxStats"></div>
+        <div class="fem-hint" id="nxRef"></div>
+        <div class="nxb">
+          <h5>여러 건 한꺼번에 (NFX 배치)</h5>
+          <div class="dsrow"><label>건수 <input type="number" id="nbN" value="50" min="5" max="200" step="5"></label><label>형상 그룹 <input type="number" id="nbG" value="5" min="1" max="10"></label><button class="btn ghost" id="nbGo">케이스 묶음 만들기</button></div>
+          <div class="dsprog" id="nbProg" hidden><div class="sm-bar"><i></i></div><span class="dstext"></span></div>
+          <a class="btn ok wide" id="nbLink" hidden download>케이스 묶음 다운로드</a>
+          <label class="btn ghost nx-file" style="margin-top:6px">NFX 결과 엑셀 불러오기<input type="file" id="nbFile" accept=".xlsx" hidden></label>
+          <div class="fem-hint" id="nbMsg"></div>
+        </div>
+            </details>
+    </div>
+    <div class="stg" data-st="3">
+      <div class="tabs t4">
+        <button class="tab on" data-tab="sum">요약</button>
+        <button class="tab tab-ai" data-tab="ai">AI 예측</button>
+        <button class="tab" data-tab="time">시간 단축</button>
+        <button class="tab" data-tab="parts">파트리스트</button>
+      </div>
+      <div class="pane on" id="pane-sum">
+        <div class="fem-card" id="sumAll"></div>
+        <div class="fem-card"><h4>실행 기록 <small>output/run_log.csv · 입력값·결과·소요 시간</small></h4><div id="logList"></div></div>
+      </div>
+      <div class="pane" id="pane-ai"><div id="aiBox"></div></div>
+      <div class="pane" id="pane-time"><div id="tsBox"></div></div>
+      <div class="pane" id="pane-parts"><div id="plBox"><div class="note">왼쪽 '화면에 보기'를 누르면 지금 구성의 파트리스트가 여기 나옵니다.</div></div></div>
+    </div>
+  </aside>
+</div>
+<script>
+// if the 3D view cannot start (no WebGL), say so on the loading screen instead of spinning forever
+addEventListener('error', e => { const t = document.getElementById('loadText'), l = document.getElementById('loading');
+  if (t && l && !l.classList.contains('hide') && /WebGL/i.test(String(e.message))) t.innerHTML = '3D 화면(WebGL)을 켜지 못했습니다.<br>그래픽 드라이버를 업데이트하거나 run_configurator.bat(브라우저)로 실행해 주세요.'; });
+</script>
+<script type="module" src="app.js"></script>
+<div class="stepmodal" id="stepModal" hidden>
+  <div class="sm-card">
+    <div class="sm-head"><img src="assets/trifab_logo_t.png" alt="TriFab"><div><b id="smTitle">STEP 파일 만드는 중</b><span id="smSub">팀 STEP을 모아 EFEM 조립품을 만듭니다</span></div></div>
+    <div class="sm-pct"><b id="smPct">0%</b><span id="smEta">남은 시간 계산 중…</span></div>
+    <div class="sm-bar"><i id="smFill"></i></div>
+    <div class="sm-time" id="smTime">경과 0초</div>
+    <ol class="sm-stages" id="smStages"></ol>
+    <div class="sm-note" id="smNote">예상 시간은 이 PC에서 지난번에 걸린 시간으로 계산합니다. 프로그램을 켜고 처음 만들 때는 팀 STEP을 읽느라 더 오래 걸리고, 두 번째부터는 빨라집니다.</div>
+    <div class="sm-btns"><button class="btn ghost" id="smHide">숨기고 계속 보기</button><a class="btn primary" id="smDl" hidden download>STEP 다운로드</a><button class="btn ghost" id="smClose" hidden>닫기</button></div>
+  </div>
+</div>
+</body>
+</html>

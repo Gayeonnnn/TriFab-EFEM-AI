@@ -89,6 +89,7 @@
 | 비교 (상용 2포트 EFEM) | — | Hirata 정면 폭 1290 mm · Hine DLP-300 1377 × 760 × 2034.5 mm |
 
 <img src="docs/images/33.png" alt="프로그램 AI 예측 탭" width="900">
+<img src="docs/images/32.png" alt="프로그램 AI 예측 탭" width="900">
 
 ---
 

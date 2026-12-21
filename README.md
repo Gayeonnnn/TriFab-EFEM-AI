@@ -88,8 +88,7 @@
 | 로드포트 장착면 높이 | 바닥~1386 mm | SEMI E63 (BOLTS) |
 | 비교 (상용 2포트 EFEM) | — | Hirata 정면 폭 1290 mm · Hine DLP-300 1377 × 760 × 2034.5 mm |
 
-<img src="docs/images/33.png" alt="프로그램 AI 예측 탭" width="450">
-<img src="docs/images/32.png" alt="프로그램 AI 예측 탭" width="450">
+<img src="docs/images/33.png" alt="프로그램 AI 예측 탭" width="450"><img src="docs/images/32.png" alt="프로그램 AI 예측 탭" width="450">
 
 ---
 

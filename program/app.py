@@ -18,6 +18,43 @@ LOG_CSV = os.path.join(OUT, "run_log.csv")
 NFX_CSV = os.path.join(OUT, "nfx_compare.csv")
 os.makedirs(OUT, exist_ok=True)
 JOBS = {}
+SIZEJOB = {"running": False, "log": [], "result": None, "error": None}
+
+
+def size_start(body):
+    """AI 추천 EFEM 규격 (가로 x 깊이 x 높이) - background thread, screen polls /api/ai/size/status."""
+    if SIZEJOB["running"]:
+        return dict(SIZEJOB)
+    SIZEJOB.update(running=True, log=[], result=None, error=None, t0=time.time(), mode=body.get("mode", "ai"))
+
+    def run():
+        from engine import efem_size
+        try:
+            say = lambda s: SIZEJOB["log"].append(s)
+            crit = body.get("crit") or None
+            if SIZEJOB["mode"] == "current":
+                say("지금 화면 설계로 EFEM 규격 계산 중…")
+                res = efem_size.current(L.norm_params(body.get("params", {})), body.get("fem"), crit)
+            else:
+                fem = dict(body.get("fem") or {}); fem.pop("profile", None)
+                res = efem_size.recommend(fem, crit, progress=say)
+            if res.get("ok"):
+                fn = f"EFEM_size_{time.strftime('%m%d_%H%M%S')}.csv"
+                efem_size.to_csv(res, os.path.join(OUT, fn)); res["csv"] = fn
+                say(f"완료 ({res.get('t_s')} s) · 결과 저장: output/{fn}")
+                res["date"] = time.strftime("%Y-%m-%d %H:%M")
+                try:
+                    with open(os.path.join(OUT, "EFEM_size_last.json"), "w", encoding="utf-8") as f:
+                        json.dump(res, f, ensure_ascii=False, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+                except Exception:
+                    traceback.print_exc()
+            SIZEJOB["result"] = res
+        except Exception as e:
+            traceback.print_exc(); SIZEJOB["error"] = str(e)
+        finally:
+            SIZEJOB["running"] = False
+    threading.Thread(target=run, daemon=True).start()
+    return dict(SIZEJOB)
 PORT = int(os.environ.get("EFEM_PORT", "8765"))
 
 
@@ -258,7 +295,7 @@ class H(SimpleHTTPRequestHandler):
         pass
 
     def _json(self, obj, code=200):
-        b = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        b = json.dumps(obj, ensure_ascii=False, default=lambda o: o.item() if hasattr(o, "item") else str(o)).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(b)))
@@ -287,6 +324,14 @@ class H(SimpleHTTPRequestHandler):
             return self._json(ai_model.info())
         if u.path == "/api/nfx_batch/status":
             return self._json(dict(NFXB, elapsed_s=round(time.time() - NFXB["t0"], 1) if NFXB["t0"] else 0))
+        if u.path == "/api/ai/size/status":
+            if not SIZEJOB["running"] and SIZEJOB["result"] is None:      # 지난번 결과를 다시 보여 줌
+                try:
+                    with open(os.path.join(OUT, "EFEM_size_last.json"), encoding="utf-8") as f:
+                        SIZEJOB["result"] = json.load(f); SIZEJOB["log"] = ["지난번 계산 결과 (" + SIZEJOB["result"].get("date", "") + ")"]
+                except Exception:
+                    pass
+            return self._json(dict(SIZEJOB, t_s=round(time.time() - SIZEJOB.get("t0", time.time()), 1)))
         if u.path == "/api/sweep/status":
             return self._json(sweep_status())
         if u.path == "/api/timesave":
@@ -322,6 +367,13 @@ class H(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
+        if urlparse(self.path).path == "/api/ai/size/start":
+            return self._json(size_start(self._body()))
+        from engine import efem_size
+        with efem_size.LOCK:                     # AI 규격 계산이 프레임 크기를 잠깐 바꾸는 동안에는 기다림
+            return self._do_POST()
+
+    def _do_POST(self):
         u = urlparse(self.path)
         try:
             body = self._body()

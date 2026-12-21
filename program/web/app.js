@@ -1119,33 +1119,41 @@ async function aiLoad() {
     return;
   }
   AI.busy = true;
-  box.innerHTML = `<div class="fem-card"><div class="note">AI 예측과 엔진 계산 중…</div></div>`;
+  if (!$('#aiSize')) box.innerHTML = `<div id="aiSize" class="fem-card sz-card"></div><div id="aiJudge" class="fem-card"><div class="note">AI 예측과 엔진 계산 중…</div></div><div id="aiInfo"></div>`;
+  sizeRender(SZ.job);
+  if (!SZ.polled) { SZ.polled = true; sizePoll(); }
   const r = await api.post('/api/ai/predict', { params, fem: femIn() }); AI.busy = false; AI.last = { info, r };
   const I = info.info || {}, M = I.metrics || {}, P = r.pred, E = r.engine || {};
-  let rows = '';
-  const grp = [['보강 전 · 지금 프레임 그대로', info.targets.filter(t => !t.key.startsWith('out_rf_'))],
-               ['자동 보강 후 · ② 자동 보강 버튼과 같은 계산', info.targets.filter(t => t.key.startsWith('out_rf_'))]].filter(g => g[1].length);
-  for (const [gname, list] of grp) {
-   if (grp.length > 1) rows += `<tr class="grp"><td colspan="4">${gname}${gname.startsWith('자동') && E.out_rf_applied ? ` <small>엔진 보강안: ${esc(E.out_rf_applied.split('+').map(a => REINF_NAMES[a] || REINF_OLD[a] || a).join(', '))}</small>` : ''}</td></tr>`;
-   for (const t of list) {
+  const row = t => {
     const p = P[t.key], e = E[t.key];
     const er = (e === '' || e == null) ? null : p - e, rel = er != null && Math.abs(e) > 1e-9 ? 100 * er / Math.abs(e) : null;
     const mae = M[t.key] && M[t.key].mae;
     const cls = er == null ? '' : (mae != null && Math.abs(er) <= mae * 1.5 ? 'err-ok' : (mae != null && Math.abs(er) <= mae * 4 ? 'err-mid' : 'err-bad'));
     const dg = Math.abs(e || p) >= 100 ? 0 : Math.abs(e || p) >= 1 ? 2 : 4;
-    rows += `<tr><td>${t.label}<small>${t.unit}${M[t.key] && M[t.key].r2 != null ? ` · 학습 R² ${M[t.key].r2.toFixed(3)}` : ''}</small></td><td>${p.toFixed(dg)}</td><td>${e == null || e === '' ? '-' : (+e).toFixed(dg)}</td><td class="${cls}">${er == null ? '-' : (er >= 0 ? '+' : '') + er.toFixed(dg)}${rel != null && Math.abs(e) > 1 ? `<small>${rel.toFixed(1)}%</small>` : ''}</td></tr>`;
-   }
-  }
+    return `<tr><td>${t.label}<small>${t.unit}${M[t.key] && M[t.key].r2 != null ? ` · 학습 R² ${M[t.key].r2.toFixed(3)}` : ''}</small></td><td>${p.toFixed(dg)}</td><td>${e == null || e === '' ? '-' : (+e).toFixed(dg)}</td><td class="${cls}">${er == null ? '-' : (er >= 0 ? '+' : '') + er.toFixed(dg)}${rel != null && Math.abs(e) > 1 ? `<small>${rel.toFixed(1)}%</small>` : ''}</td></tr>`;
+  };
+  // 규격을 정할 때 보는 핵심 항목만 먼저 보여 주고, 나머지는 접어 둠
+  const KEY = ['out_min_clear_mm', 'out_efem_D_mm', 'out_rf_d_ffu_mm', 'out_rf_f1_hz', 'out_rf_frame_kg'];
+  const keyT = KEY.map(k => info.targets.find(t => t.key === k)).filter(Boolean);
+  const restT = info.targets.filter(t => !KEY.includes(t.key));
+  const head = `<tr><th>항목</th><th>AI 예측</th><th>엔진</th><th>오차</th></tr>`;
+  const grp = [['보강 전 · 지금 프레임 그대로', restT.filter(t => !t.key.startsWith('out_rf_'))],
+               ['자동 보강 후 · ② 자동 보강 버튼과 같은 계산', restT.filter(t => t.key.startsWith('out_rf_'))]].filter(g => g[1].length);
+  const restRows = grp.map(([g, l]) => `<tr class="grp"><td colspan="4">${g}${g.startsWith('자동') && E.out_rf_applied ? ` <small>엔진 보강안: ${esc(E.out_rf_applied.split('+').map(a => REINF_NAMES[a] || REINF_OLD[a] || a).join(', '))}</small>` : ''}</td></tr>` + l.map(row).join('')).join('');
   const okp = P.out_ok_prob, oke = E.out_ok;
   const speed = r.t_engine_s && r.t_ai_s ? (r.t_engine_s / Math.max(r.t_ai_s, 1e-5)) : null;
-  box.innerHTML = `<button class="btn primary wide fv-open" id="avOpen">▣ AI 예측 크게 보기 <small>예측 vs 엔진 그래프 · 정확도</small></button><div class="fem-card"><h4>AI 예측 vs 엔진 계산 <small>지금 화면의 변수 · 엔진 = 이 프로그램의 검증·구조해석</small></h4>
-    <div class="ai-kpi"><div>배치 통과 확률 (AI)<b>${okp != null ? (okp * 100).toFixed(0) + '%' : '-'}</b><small>엔진: ${oke == null ? '-' : oke ? '통과' : '불합격'}</small></div>
-    ${P.out_rf_upgrade_prob != null ? `<div>40×40 승급 필요 (AI)<b>${(P.out_rf_upgrade_prob * 100).toFixed(0)}%</b><small>엔진: ${E.out_rf_upgrade == null ? '-' : E.out_rf_upgrade ? '필요' : '불필요'}</small></div>` : ''}
-    ${P.out_rf_ok_prob != null ? `<div>보강 후 구조 통과 (AI)<b>${(P.out_rf_ok_prob * 100).toFixed(0)}%</b><small>엔진: ${E.out_rf_ok == null ? '-' : E.out_rf_ok ? '통과' : '불합격'}</small></div>` : ''}
-    <div>속도<b>${speed ? '×' + Math.round(speed).toLocaleString() : '-'}</b><small>AI ÷ 엔진</small></div></div>
-    <table class="xt"><tr><th>항목</th><th>AI 예측</th><th>엔진</th><th>오차</th></tr>${rows}</table>
-    <div class="note">오차 색: 초록 = 학습 MAE의 1.5배 이내, 주황 = 4배 이내, 빨강 = 그 이상. 엔진 ${r.t_engine_s != null ? r.t_engine_s.toFixed(3) + ' s' : '-'} · AI ${(r.t_ai_s * 1000).toFixed(2)} ms (1건)</div></div>
-    <div class="fem-card"><h4>학습 정보 <small>${esc(info.file)}</small></h4><div class="fixed">
+  const pass = (p, e) => `<b class="${p == null ? '' : p >= 0.9 ? 'ok' : p >= 0.5 ? 'mid' : 'ng'}">${p != null ? (p * 100).toFixed(0) + '%' : '-'}</b><small>엔진: ${e == null ? '-' : e ? '통과' : '불합격'}</small>`;
+  $('#aiJudge').innerHTML = `<h4>지금 설계 판정 <small>AI 예측 vs 엔진 계산 · 지금 화면의 변수</small></h4>
+    <div class="ai-kpi j3"><div>배치 통과 (AI)${pass(okp, oke)}</div>
+    ${P.out_rf_ok_prob != null ? `<div>보강 후 구조 통과 (AI)${pass(P.out_rf_ok_prob, E.out_rf_ok)}</div>` : ''}
+    <div>AI 속도<b>${speed ? '×' + Math.round(speed).toLocaleString() : '-'}</b><small>엔진보다 빠름</small></div></div>
+    ${reinfBlock(P, E)}
+    <details class="adv"><summary>상세 항목 전체 보기 <small>AI 예측 vs 엔진 ${info.targets.length}개 · 여유·깊이·보강 전/후 변위·응력·진동수·무게</small></summary>
+      <table class="xt">${head}<tr class="grp"><td colspan="4">규격 정할 때 핵심 항목</td></tr>${keyT.map(row).join('')}${restRows}</table>
+      <div class="note">오차 색: 초록 = 학습 MAE의 1.5배 이내, 주황 = 4배 이내, 빨강 = 그 이상. 엔진 ${r.t_engine_s != null ? r.t_engine_s.toFixed(3) + ' s' : '-'} · AI ${(r.t_ai_s * 1000).toFixed(2)} ms (1건)</div>
+    </details>
+    <button class="btn wide fv-open" id="avOpen" style="margin-top:8px">▣ AI 예측 크게 보기 <small>예측 vs 엔진 그래프 · 정확도</small></button>`;
+  $('#aiInfo').innerHTML = `<details class="adv card fem-card"><summary>학습 정보 <small>${esc(I.source || '-')} · ${esc(I.date || '-')} · ${I.n_total ?? '-'}건 · ${esc(info.file)}</small></summary><div class="fixed">
       <div><span>학습 환경</span><b>${esc(I.source || '-')} · ${esc(I.device || '')}${I.source === 'Elice GPU' ? '<span class="tag ok">GPU</span>' : '<span class="tag">시험 학습</span>'}</b></div>
       <div><span>학습 날짜</span><b>${esc(I.date || '-')}</b></div>
       <div><span>데이터</span><b>${I.n_total ?? '-'}건 (학습 ${I.n_train ?? '-'} / 시험 ${I.n_test ?? '-'})</b></div>
@@ -1153,8 +1161,93 @@ async function aiLoad() {
       <div><span>판정 정확도</span><b>${I.cls_accuracy == null ? '-' : typeof I.cls_accuracy === 'number' ? (I.cls_accuracy * 100).toFixed(1) + '%' : Object.entries(I.cls_accuracy).map(([k, v]) => `${CLS_NAMES[k] || k} ${(v * 100).toFixed(1)}%`).join(' · ')}</b></div>
       ${I.optimization ? `<div><span>AI 최적 설계 탐색</span><b>${(+I.optimization.n_designs).toLocaleString()}개 ${I.optimization.seconds}s → 상위 ${I.optimization.top_n}개 중 엔진 통과 ${I.optimization.engine_confirmed ?? '-'}개</b></div>` : ''}
     </div><table class="xt" style="margin-top:6px"><tr><th>항목</th><th>R² (MLP)</th><th>MAE</th><th>R² (GBM)</th></tr>
-    ${info.targets.map(t => { const m = M[t.key] || {}; return `<tr><td>${t.label}</td><td>${m.r2 != null ? m.r2.toFixed(3) : '-'}</td><td>${m.mae != null ? (+m.mae).toPrecision(3) : '-'}</td><td>${m.gbm_r2 != null ? m.gbm_r2.toFixed(3) : '-'}</td></tr>`; }).join('')}</table></div>`;
+    ${info.targets.map(t => { const m = M[t.key] || {}; return `<tr><td>${t.label}</td><td>${m.r2 != null ? m.r2.toFixed(3) : '-'}</td><td>${m.mae != null ? (+m.mae).toPrecision(3) : '-'}</td><td>${m.gbm_r2 != null ? m.gbm_r2.toFixed(3) : '-'}</td></tr>`; }).join('')}</table></details>`;
   $('#avOpen').onclick = () => openAiView(AI.last, CLS_NAMES);
+  const go = $('#rfGo');
+  if (go) go.onclick = async () => {          // AI 판단(40×40 승급) 반영 → 엔진 자동 보강 → 보강 전/후 3D 창
+    if (P.out_rf_upgrade_prob != null && P.out_rf_upgrade_prob >= 0.5) {
+      const up = $$('#fmCands input').find(i => i.dataset.c === 'upgrade'); if (up) up.checked = true;
+    }
+    const t = go.innerHTML; go.disabled = true; go.innerHTML = '보강안 계산 중… <small>보강 후보를 하나씩 해석</small>';
+    try { await femRun('reinforce'); } finally { go.disabled = false; go.innerHTML = t; }
+  };
+}
+
+
+// 보강 추천: AI = 보강이 필요한지·몇 개·효과(보강 전→후), 엔진 자동 보강 = 어떤 부재를 어떤 순서로
+const reinfList = codes => (codes && codes.length) ? `<ol class="rf-list">${codes.map(a => `<li>${esc(REINF_NAMES[a] || REINF_OLD[a] || a)}</li>`).join('')}</ol>` : '<div class="note">추가할 보강 부재가 없습니다.</div>';
+function reinfBlock(P, E) {
+  if (P.out_rf_n == null && P.out_rf_upgrade_prob == null) return '';
+  const C = femOpts('analyze').crit, num = v => v == null || v === '' ? null : +v;
+  const n = Math.round(P.out_rf_n ?? 0), up = P.out_rf_upgrade_prob;
+  const need = n > 0 || (num(E.out_rf_n) || 0) > 0;
+  const ba = (lab, k0, k1, lim, ge, u, dg) => {
+    const a = num(E[k0]) ?? P[k0], b = num(E[k1]) ?? P[k1]; if (a == null || b == null) return '';
+    const okA = ge ? a >= lim : a <= lim, okB = ge ? b >= lim : b <= lim;
+    return `<tr><td>${lab}<small>기준 ${ge ? '≥' : '≤'} ${lim} ${u}</small></td><td class="${okA ? 'ok' : 'ng'}">${(+a).toFixed(dg)}</td><td>→</td><td class="${okB ? 'ok' : 'ng'}">${(+b).toFixed(dg)}</td></tr>`;
+  };
+  const plan = E.out_rf_applied ? String(E.out_rf_applied).split('+').filter(Boolean) : [];
+  return `<div class="rf-box"><h5>보강 추천 <small>AI가 필요 여부·개수·효과를 예측, 부재는 엔진 자동 보강으로 확인</small></h5>
+    <div class="rf-sum"><span class="tag ${need ? '' : 'ok'}">${need ? `보강 필요 · 약 ${n}개` : '보강 없이 통과'}</span>${up != null ? `<span class="tag ${up >= 0.5 ? '' : 'ok'}">40×40 승급 ${up >= 0.5 ? '필요' : '불필요'} (${(up * 100).toFixed(0)}%)</span>` : ''}</div>
+    ${plan.length ? `<div class="rf-plan"><b>추천 보강 순서</b>${reinfList(plan)}</div>` : ''}
+    <table class="xt rf-ba"><tr><th>보강 효과</th><th>보강 전</th><th></th><th>보강 후</th></tr>
+      ${ba('FFU 장착부 변위', 'out_fem_d_ffu_mm', 'out_rf_d_ffu_mm', C.crit_ffu, false, 'mm', 2)}
+      ${ba('1차 고유진동수', 'out_fem_f1_hz', 'out_rf_f1_hz', C.crit_f1, true, 'Hz', 1)}
+      ${ba('최대 응력', 'out_fem_smax_mpa', 'out_rf_smax_mpa', C.crit_stress, false, 'MPa', 1)}</table>
+    <button class="btn primary wide rf-go" id="rfGo">🔧 AI로 최적의 보강안 찾기 <small>보강 완료 모습을 3D로 보기</small></button>
+    <div class="note">AI 예측(보강 필요 · 40×40 승급)을 반영해 자동 보강 엔진이 부재를 넣고, 보강 전/후 3D 창이 열립니다. 메인 3D 화면에도 보강된 프레임이 표시됩니다.</div></div>`;
+}
+
+// ------------------------------------------------------------------ ③ AI 추천 EFEM 규격 (가로 × 깊이 × 높이)
+const SZ = { job: null, timer: null, polled: false, pick: null };
+const LPM_KR = { left: '왼쪽 2대', right: '오른쪽 2대', split: '양쪽 1대씩' }, ALN_KR = { auto: '자동', left: '왼쪽', right: '오른쪽' };
+async function sizePoll() {
+  clearTimeout(SZ.timer);
+  SZ.job = await api.get('/api/ai/size/status'); sizeRender(SZ.job);
+  if (SZ.job.running) SZ.timer = setTimeout(sizePoll, 1000);
+}
+async function sizeStart(mode) {
+  const o = femOpts('analyze'); SZ.pick = null;
+  SZ.job = await api.post('/api/ai/size/start', { mode, params, fem: femIn(), crit: o.crit }); sizeRender(SZ.job); sizePoll();
+}
+function sizeRender(j) {
+  const el = $('#aiSize'); if (!el) return;
+  const btns = run => `<div class="sz-btns"><button class="btn primary" id="szAi" ${run ? 'disabled' : ''}>AI로 최적 규격 찾기 <small>약 20~40초</small></button>
+    <button class="btn" id="szCur" ${run ? 'disabled' : ''}>지금 설계로 계산 <small>몇 초</small></button></div>`;
+  const R = j && j.result, now = LAY ? LAY.frame : null;
+  let body;
+  if (j && j.running) {
+    body = `<div class="sz-run"><div class="sz-spin"></div><div><b>계산 중… ${j.t_s ?? 0} s</b>${(j.log || []).slice(-3).map(s => `<small>${esc(s)}</small>`).join('')}</div></div>`;
+  } else if (j && j.error) {
+    body = `<div class="note ng">계산 오류: ${esc(j.error)}</div>`;
+  } else if (R && !R.ok) {
+    body = `<div class="note ng">${esc(R.error || '추천 실패')}</div>`;
+  } else if (R && R.ok) {
+    const ps = R.profiles.filter(x => x.found && x.size && x.size.found);
+    const prof = R.best || (ps[0] && ps[0].profile);
+    const x = R.profiles.find(p => p.profile === prof) || ps[0];
+    if (!x) body = `<div class="note ng">조건을 만족하는 규격을 찾지 못했습니다.</div>`;
+    else {
+      const s = x.size, d = x.design || {};
+      const dl = (a, b) => now ? `<small class="${a - b > 0 ? 'up' : a - b < 0 ? 'dn' : ''}">지금 ${Math.round(b)} (${a - b > 0 ? '+' : ''}${Math.round(a - b)})</small>` : '';
+      const kv = (a, b, c = '') => `<div><span>${a}</span><b class="${c}">${b}</b></div>`;
+      body = `<div class="sz-big"><div><span>가로 W (mm)</span><b>${s.W}</b>${dl(s.W, now && now.W)}</div><i>×</i><div><span>깊이 D (mm)</span><b>${s.D}</b>${dl(s.D, now && now.D)}</div><i>×</i><div><span>높이 H (mm)</span><b>${s.H}</b>${dl(s.H, now && now.H)}</div></div>
+        <div class="sz-sub"><span class="tag ${s.ok ? 'ok' : 'ng'}">${s.ok ? '배치·구조 기준 통과' : '기준 미달 · ' + esc(s.fail)}</span> 바닥부터 높이 ${s.H_floor} mm · ${x.profile.replace('x', '×')} 프레임 ${s.frame_kg} kg${s.rf_n ? ` · 보강 ${s.rf_n}개` : ' · 보강 없음'}</div>
+        <div class="fixed sz-key">${kv('FFU 장착부 변위', `${s.d_ffu} mm`)}${kv('1차 고유진동수', `${s.f1} Hz`)}${kv('최대 응력', `${s.smax} MPa`)}</div>
+        <details class="adv"><summary>왜 이 크기인가요? <small>크기 결정 이유 · 여유 근거 · 추천 설계 변수</small></summary><div class="fixed">
+          ${kv('가로', `줄이면 걸리는 항목: ${esc(s.W_limit || '-')}`)}${kv('높이', `가장 높은 기준: ${esc(s.H_limit || '-')} (FFU 아래면 ${s.ffu_bottom} mm)`)}
+          ${Object.entries(R.margin_why || {}).map(([k, w]) => kv(`여유 ${R.margin[k]} mm`, esc(w))).join('')}
+          ${kv('리치 · Z 스트로크', `${d.reach} · ${d.z_stroke} mm`)}${kv('받침대 · 로드포트 높이', `${d.pedestal_h} · ${d.lp_height} mm`)}
+          ${kv('트윈척 · LPM · 얼라이너', `${d.twin_chuck ? '있음' : '없음'} · ${LPM_KR[d.lpm_layout] || d.lpm_layout} · ${ALN_KR[d.aligner_pos] || d.aligner_pos}`)}
+          ${R.mode === 'ai' ? kv('AI 탐색', `설계 ${(+R.n).toLocaleString()}개 ${R.t_ai_s}s → 조건 만족 ${(+R.n_ok).toLocaleString()}개 → 엔진 확인 ${x.n_check}개 중 통과 ${x.n_pass}개`) : kv('계산', '지금 화면 설계 그대로')}
+        </div><div class="note">${esc(R.ref || '')}${R.csv ? `<br>결과 파일: output/${esc(R.csv)}` : ''}</div></details>`;
+    }
+  } else {
+    body = `<div class="note">AI가 설계 20만 개를 평가해 통과할 설계를 고르고, 그 장비를 근거 있는 여유로 감싸는 <b>가장 작은 EFEM 크기</b>를 계산합니다.${now ? `<br>지금 프레임: ${Math.round(now.W)} × ${Math.round(now.D)} × ${Math.round(now.H)} mm` : ''}</div>`;
+  }
+  const meta = R && R.ok && !(j && j.running) ? `<small>${R.mode === 'ai' ? 'AI 추천' : '지금 설계 기준'}${R.date ? ' · ' + esc(R.date) : ''}</small>` : '<small>가로 × 깊이 × 높이</small>';
+  el.innerHTML = `<h4>EFEM 최적 규격 ${meta}</h4>${body}${btns(j && j.running)}`;
+  $('#szAi').onclick = () => sizeStart('ai'); $('#szCur').onclick = () => sizeStart('current');
 }
 
 // ------------------------------------------------------------------ ③ time saving vs manual work (L4)

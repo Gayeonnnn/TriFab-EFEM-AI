@@ -22,7 +22,7 @@ const fmt = (v, u) => u === 'mm' ? v.toFixed(4) : u === 'MPa' ? v.toFixed(2) : u
 
 const RNAMES = { robot_foot: '로봇 하부 레벨링 풋 (지지점)', robot_grid: '로봇 바닥 보강재', upgrade: '프로파일 단면 상향 30×30 → 40×40', post_4080: '모서리 기둥 40×80',
   front_top: '전면 상부 띠 브레이스 (LPM 창 위)', side_knee: '측면 코너 니브레이스 (도어 개구 바깥)', rear_brace: '후면 X 브레이스 (로드락 슬릿 위·아래)', ffu_ring: 'FFU 받침 링' };
-const V = { op: true, onReinf: null, R: null, ba: 'after', res: 'dsum', mode: -1, k: 1, und: true, loads: true, anim: false, built: false, t0: 0 };
+const V = { op: true, rfc: true, onReinf: null, R: null, ba: 'after', res: 'dsum', mode: -1, k: 1, und: true, loads: true, anim: false, built: false, t0: 0 };
 let renderer, scene, camera, ctl, grp, raf = 0, el = {};
 
 function css() {
@@ -60,7 +60,8 @@ function css() {
 .fv-leg .r span{width:86px}.fv-leg .r em{font-style:normal;color:#555;width:42px;text-align:right}
 .fv-info{position:absolute;left:12px;bottom:10px;font:12px Consolas,'Malgun Gothic',monospace;color:#0c1a33;line-height:1.5;white-space:pre}
 .fv-tag{position:absolute;pointer-events:none;font:700 11px Consolas,monospace;padding:1px 5px;border-radius:3px;white-space:nowrap;transform:translate(8px,-50%)}
-.fv-tag.mx{background:#ff3b30;color:#fff}.fv-tag.mn{background:#1e5eff;color:#fff}
+.fv-tag.mx{background:#ff3b30;color:#fff}.fv-tag.op{background:rgba(255,255,255,.85);color:#b45309;border:1px dashed #d97706;font:600 11px 'Malgun Gothic',sans-serif}
+.fv-leg .k{display:flex;align-items:center;gap:6px;margin-top:6px;font:11px 'Malgun Gothic';color:#222}.fv-leg .k i{width:22px;height:10px;display:block;border-radius:2px}.fv-tag.mn{background:#1e5eff;color:#fff}
 .fv-views{position:absolute;right:10px;top:10px;display:flex;gap:4px}
 .fv-views button{background:rgba(255,255,255,.85);border:1px solid #9aa7bb;border-radius:4px;padding:3px 8px;cursor:pointer;font-size:12px}
 .fv-side{background:#fff;border-left:1px solid #c5ccd8;overflow:auto;font-size:12px}
@@ -85,7 +86,7 @@ function dom() {
     <label>변형 배율 <input type="range" id="fvK" min="0" max="300" value="100"><b id="fvKv"></b></label>
     <label><input type="checkbox" id="fvUnd" checked>미변형 형상</label>
     <label><input type="checkbox" id="fvLd" checked>하중·구속</label>
-    <label><input type="checkbox" id="fvAn">애니메이션</label><label><input type="checkbox" id="fvOp" checked>개구부</label>
+    <label><input type="checkbox" id="fvAn">애니메이션</label><label><input type="checkbox" id="fvOp" checked>개구부 표시</label><label><input type="checkbox" id="fvRfc" checked>보강 구분 색</label>
     <button class="fv-rf" id="fvRf" hidden>자동 보강 실행 →</button><span class="sp"></span><span id="fvCase" style="color:#b9c6dc"></span><button class="fv-x" id="fvX" title="닫기">✕</button></div>
   <div class="fv-body"><div class="fv-tree" id="fvTree"></div>
     <div class="fv-cv" id="fvCv"><div class="fv-leg" id="fvLeg"></div><div class="fv-info" id="fvInfo"></div>
@@ -111,6 +112,7 @@ function dom() {
   d.querySelector('#fvUnd').onchange = e => { V.und = e.target.checked; build(); };
   d.querySelector('#fvLd').onchange = e => { V.loads = e.target.checked; build(); };
   d.querySelector('#fvOp').onchange = e => { V.op = e.target.checked; build(); };
+  d.querySelector('#fvRfc').onchange = e => { V.rfc = e.target.checked; build(); };
   d.querySelector('#fvAn').onchange = e => { V.anim = e.target.checked; V.t0 = performance.now(); build(); };
   d.querySelectorAll('.fv-views button').forEach(b => b.onclick = () => view(b.dataset.v));
   new ResizeObserver(size).observe(el.cv);
@@ -121,6 +123,8 @@ function size() {
   const w = el.cv.clientWidth, h = el.cv.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
+
+const RF_COL = 0xff2bd6, ORG_COL = 0x1e2a78;   // 새 보강 부재 색 (응력·변위 색과 겹치지 않는 분홍)
 
 function added() {
   // a member of the 'after' model is new when its middle point does not lie on any member of the 'before' model
@@ -229,9 +233,16 @@ function build(full = true) {
   if (!isElem) segs.forEach(s => s.disp.forEach(d => vals.push(sv(d))));
   let lo = Math.min(...vals), hi = Math.max(...vals);
   if (Math.abs(hi - lo) < 1e-12) hi = lo + 1e-9;
+  const sep = V.rfc && nw.mem.size > 0;        // 보강 후 화면에서 기존 부재(남색) / AI 추가 보강(분홍) 구분
   // tubes with banded colours
   m.members.forEach((mem, e) => {
     const { pts, disp } = segs[e];
+    if (nw.mem.has(e)) return;                  // 새 보강 부재는 아래에서 단색으로 (원래 부재와 구분)
+    if (sep) {                                  // 보강 구분 색: 원래 있던 부재(모델링한 보강 포함) = 남색
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, NS * 2, rad, 7, false), new THREE.MeshLambertMaterial({ color: ORG_COL })));
+      return;
+    }
     const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
     const g = new THREE.TubeGeometry(curve, NS * 2, rad, 7, false);
     const cols = new Float32Array(g.attributes.position.count * 3);
@@ -247,17 +258,21 @@ function build(full = true) {
     m.members.forEach((mem, e) => {
       if (!nw.mem.has(e)) return;
       const curve = new THREE.CatmullRomCurve3(segs[e].pts, false, 'centripetal');
-      grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, NS * 2, rad * 2.1, 10, false), new THREE.MeshBasicMaterial({ color: 0xff00ff, transparent: true, opacity: 0.35, depthWrite: false })));
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, NS * 2, rad * 1.25, 10, false), new THREE.MeshLambertMaterial({ color: RF_COL, emissive: 0x5a0040 })));
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, NS * 2, rad * 2.2, 10, false), new THREE.MeshBasicMaterial({ color: RF_COL, transparent: true, opacity: 0.18, depthWrite: false })));
     });
     for (const sIdx of nw.sup) foot(m.nodes[sIdx], rad);
   }
+  const opTags = [];
   if (V.op && m.openings) {                 // openings that reinforcement must not block (door, load-lock slit, LPM window, FFU)
     for (const o of m.openings) {
       const [x0, y0, z0, x1, y1, z1] = o.box;
       const g = new THREE.BoxGeometry(Math.max(x1 - x0, 8), Math.max(y1 - y0, 8), Math.max(z1 - z0, 8));
-      const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xff9f1a, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }));
+      const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }));
       mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); grp.add(mesh);
-      const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xd97706 }));
+      opTags.push([mesh.position.clone(), `${o.name} · 개구부`]);
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineDashedMaterial({ color: 0xd97706, dashSize: 25, gapSize: 15, transparent: true, opacity: 0.7 }));
+      e.computeLineDistances();
       e.position.copy(mesh.position); grp.add(e);
     }
   }
@@ -285,11 +300,15 @@ function build(full = true) {
   const cnt = new Array(NB).fill(0), all = isElem ? vals : segs.flatMap(s => s.disp.map(sv));
   all.forEach(v => cnt[Math.max(0, Math.min(NB - 1, Math.floor((v - lo) / (hi - lo) * NB - 1e-9)))]++);
   const unit = mode >= 0 ? '정규화' : R.unit;
-  let lg = `<div class="tt">${mode >= 0 ? `MODE ${mode + 1} 상대 변위` : R.name} [${unit}]</div>`;
-  for (let b = NB; b >= 0; b--) {
+  let lg = sep ? `<div class="tt">보강 구분 보기 <small style="font-weight:400">(${R.name} 최대·최소만 표시)</small></div>` : `<div class="tt">${mode >= 0 ? `MODE ${mode + 1} 상대 변위` : R.name} [${unit}]</div>`;
+  if (!sep) for (let b = NB; b >= 0; b--) {
     const v = lo + (hi - lo) * b / NB;
     lg += `<div class="r"><i style="background:${b ? '#' + BANDS[b - 1].getHexString() : 'transparent'};height:${b ? 16 : 0}px"></i><span>${fmtE(v)}</span><em>${b ? (100 * cnt[b - 1] / all.length).toFixed(1) + '%' : ''}</em></div>`;
   }
+  if (sep) lg += `<div class="k"><i style="background:#${new THREE.Color(ORG_COL).getHexString()}"></i>기존 부재 (모델링한 보강 포함)</div>`;
+  if (nw.mem.size) lg += `<div class="k"><i style="background:#${new THREE.Color(RF_COL).getHexString()}"></i>AI가 새로 추가한 보강</div>`;
+  if (sep) lg += `<div class="k" style="color:#667">결과 색(변위·응력)을 보려면 위 ‘보강 구분 색’ 끄기</div>`;
+  if (V.op && m.openings) lg += `<div class="k"><i style="background:rgba(255,179,71,.25);border:1px dashed #d97706"></i>개구부 (부재 아님 · 보강이 막지 않는 자리)</div>`;
   el.leg.innerHTML = lg;
   // max / min markers
   let imx = 0, imn = 0, pmx, pmn;
@@ -302,6 +321,9 @@ function build(full = true) {
     segs.forEach(s => s.disp.forEach((d, q) => { const v = sv(d); if (v > bx) { bx = v; pmx = s.pts[q]; } if (v < bn) { bn = v; pmn = s.pts[q]; } }));
   }
   V.tags = [[el.mx, pmx, `MAX ${fmt(hi, unit === '정규화' ? 'mm' : unit)}`], [el.mn, pmn, `MIN ${fmt(lo, unit === '정규화' ? 'mm' : unit)}`]];
+  el.opT = el.opT || [];                         // 개구부 이름표 (도어·슬릿·LPM 창·FFU): 부재가 아니라 보강이 막으면 안 되는 자리
+  while (el.opT.length < opTags.length) { const t = document.createElement('div'); t.className = 'fv-tag op'; el.cv.appendChild(t); el.opT.push(t); }
+  el.opT.forEach((t, i) => { if (i < opTags.length) V.tags.push([t, opTags[i][0], opTags[i][1]]); else t.style.display = 'none'; });
   const H = V.R.history, last = H[H.length - 1], h = V.ba === 'before' ? H[0] : last;
   el.info.textContent = [`TriFab EFEM Configurator · Post-Processor`,
     `해석: ${mode >= 0 ? '모드해석 (고유치)' : '선형 정적해석'}${V.R.history.length > 1 ? ' · ' + (V.ba === 'before' ? '보강 전' : '보강 후') : ''}`,
@@ -344,7 +366,7 @@ function side(m, R, mode, evals, h) {
   const verd = h.ok ? `<div class="verd ok">✓ 기준 만족${single ? ' · 보강 필요 없음' : ''}</div>` :
     `<div class="verd ng">✕ 기준 미달${single ? ' → 위 \'자동 보강 실행\'' : ''}<small>${(h.fails || []).join('<br>')}</small></div>`;
   let s = verd;
-  if (V.ba === 'after') s += `<h5>적용된 보강 (${H.length - 1}개) · 왜 이 보강인가</h5><div class="why">${H.slice(1).map(x => `<div>${x.step}. ${RNAMES[x.key] || x.name}<small>당시 미달: ${(x.why || []).join(', ') || '-'}</small></div>`).join('')}</div><div class="ap"><i></i>분홍색 = 추가된 부재·레벨링 풋</div><div class="ap"><i style="background:#ff9f1a"></i>주황 반투명 = 개구부 (좌우 도어·로드락 슬릿·LPM 창·FFU), 보강을 넣지 않는 곳</div>`;
+  if (V.ba === 'after') s += `<h5>적용된 보강 (${H.length - 1}개) · 왜 이 보강인가</h5><div class="why">${H.slice(1).map(x => `<div>${x.step}. ${RNAMES[x.key] || x.name}<small>당시 미달: ${(x.why || []).join(', ') || '-'}</small></div>`).join('')}</div><div class="ap"><i></i>분홍색 = AI가 새로 추가한 보강 (부재·레벨링 풋) · 남색 = 기존 부재</div><div class="ap"><i style="background:#ff9f1a"></i>주황 반투명 = 개구부 (좌우 도어·로드락 슬릿·LPM 창·FFU), 보강을 넣지 않는 곳</div>`;
   s += `<h5>판정 (${single ? '현재 프레임' : V.ba === 'before' ? '보강 전' : '보강 후'})</h5><div class="kp">
     ${kp('FFU 장착부 변위', h.d_ffu.toFixed(3), 'mm', h.judge.ffu, `기준 ≤ ${c.crit_ffu}`)}${kp('로봇 장착부 변위', h.d_robot.toFixed(3), 'mm', h.judge.robot, `기준 ≤ ${c.crit_robot}`)}
     ${kp('최대 조합 응력', h.smax.toFixed(1), 'MPa', h.judge.stress, `허용 ≤ ${c.crit_stress || 70}`)}${kp('1차 고유진동수', h.f && h.f.length ? h.f[0].toFixed(2) : '-', 'Hz', h.judge.freq == null ? null : h.judge.freq, c.crit_f1 ? `기준 ≥ ${c.crit_f1} · 팀 목표` : '참고')}</div>`;

@@ -266,7 +266,7 @@
 <circle cx="670.0" cy="472.5" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
 <circle cx="670.0" cy="511.2" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
 <circle cx="670.0" cy="550.0" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
-<text x="670.0" y="590.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="middle">입력 18칸</text>
+<text x="670.0" y="590.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="middle">입력 17칸</text>
 <text x="670.0" y="612.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="14" fill="#64748b" text-anchor="middle">(선택 항목은 원-핫)</text>
 <circle cx="830.0" cy="240.0" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
 <circle cx="830.0" cy="284.3" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>

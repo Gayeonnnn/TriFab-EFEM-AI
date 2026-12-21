@@ -150,5 +150,5 @@
 <text x="1735.0" y="802.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="30" fill="#15803d" font-weight="bold" text-anchor="middle">✓</text>
 <text x="1735.0" y="171.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="middle">탑재</text>
 <text x="60.0" y="858.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#475569">막대가 길수록 좋음 (오차·시간은 짧을수록 막대가 김) · 빨간 숫자 = 기준 미달: R² 0.95 · 최소 여유 오차 5 mm · 정확도 95 % · 20만 건 1초 · 탑재 = 프로그램이 numpy만으로 계산 가능</text>
-<text x="60.0" y="884.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#64748b">내 PC CPU 2코어 측정, sklearn 기본 설정. 엘리스 A100에서는 MLP 20만 건 탐색 0.21 s (회귀 + 판정 + GBM 교차 확인 포함). 학습 시간: MLP 22 s(CPU) / 54.5 s(GPU, 600 epoch 회귀 + 판정).</text>
+<text x="60.0" y="884.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#64748b">내 PC CPU 2코어 측정, sklearn 기본 설정. 엘리스 A100에서는 MLP 20만 건 탐색 0.21 s (회귀 + 판정, GBM 교차 확인 시간은 제외). 학습 시간: MLP 22 s(CPU) / 54.5 s(GPU, 600 epoch 회귀 + 판정).</text>
 </svg>

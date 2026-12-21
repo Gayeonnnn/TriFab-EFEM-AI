@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="860" viewBox="0 0 1800 860">
+<title>MLP는 어떤 모델이고 어떻게 배우나</title><defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b1220" flood-opacity=".10"/></filter>
+<marker id="m1d4ed8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="m15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="mb45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="m6d28d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+<marker id="mbe123c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1800.0" height="860.0" rx="0" fill="#f4f6fa"/>
+<text x="60.0" y="72.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="40" fill="#0b1220" font-weight="bold">MLP는 어떤 모델이고, 어떻게 배우나?</text>
+<rect x="60.0" y="120.0" width="640.0" height="700.0" rx="14" fill="#fff" filter="url(#sh)"/>
+<text x="90.0" y="172.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="26" fill="#1d4ed8" font-weight="bold">“가장 기본적인 신경망”이란?</text>
+<text x="90.0" y="222.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220" font-weight="bold">층(layer)을 일렬로 쌓은 가장 단순한 구조</text>
+<text x="90.0" y="256.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#475569">숫자가 왼쪽 → 오른쪽으로 한 방향으로만 흐름</text>
+<text x="90.0" y="290.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#475569">각 칸은 앞 칸 값에 가중치를 곱해 더하고</text>
+<text x="90.0" y="324.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#475569">다음 층으로 넘김</text>
+<rect x="90.0" y="400.0" width="170.0" height="50.0" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+<text x="175.0" y="433.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#1d4ed8" font-weight="bold" text-anchor="middle">리치 1050</text>
+<text x="300.0" y="433.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#6d28d9" font-weight="bold" text-anchor="middle">× 0.8</text>
+<line x1="340.0" y1="425.0" x2="440.0" y2="495.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#m94a3b8)"/>
+<rect x="90.0" y="470.0" width="170.0" height="50.0" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+<text x="175.0" y="503.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#1d4ed8" font-weight="bold" text-anchor="middle">Z 350</text>
+<text x="300.0" y="503.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#6d28d9" font-weight="bold" text-anchor="middle">× −0.3</text>
+<line x1="340.0" y1="495.0" x2="440.0" y2="495.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#m94a3b8)"/>
+<rect x="90.0" y="540.0" width="170.0" height="50.0" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+<text x="175.0" y="573.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#1d4ed8" font-weight="bold" text-anchor="middle">FFU 70</text>
+<text x="300.0" y="573.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#6d28d9" font-weight="bold" text-anchor="middle">× 0.5</text>
+<line x1="340.0" y1="565.0" x2="440.0" y2="495.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#m94a3b8)"/>
+<circle cx="480.0" cy="495.0" r="38" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="480.0" y="503.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#1d4ed8" font-weight="bold" text-anchor="middle">더하기</text>
+<line x1="520.0" y1="495.0" x2="600.0" y2="495.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#m94a3b8)"/>
+<text x="640.0" y="502.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="middle">다음 층</text>
+<text x="90.0" y="650.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="20" fill="#6d28d9" font-weight="bold">가중치(곱하는 숫자) = AI가 배우는 값</text>
+<text x="90.0" y="684.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#475569">우리 MLP에는 이런 칸이 64개씩 2층, 가중치 6,222개</text>
+<text x="90.0" y="714.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b">CNN · Transformer 같은 큰 신경망 안에도 이 구조가 들어 있음</text>
+<text x="660.0" y="380.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#64748b" text-anchor="end">(숫자는 예시)</text>
+<rect x="740.0" y="120.0" width="1000.0" height="700.0" rx="14" fill="#fff" filter="url(#sh)"/>
+<text x="770.0" y="172.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="26" fill="#1d4ed8" font-weight="bold">어떻게 배우나? — 문제 풀고 채점하기를 반복</text>
+<rect x="780.0" y="220.0" width="430.0" height="160.0" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="2.5" filter="url(#sh)"/>
+<text x="804.0" y="268.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="26" fill="#1d4ed8" font-weight="bold">① 예측</text>
+<text x="804.0" y="310.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#0b1220">설계 조건을 넣고 결과를 맞혀 봄</text>
+<text x="804.0" y="346.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#1d4ed8" font-weight="bold">AI: 최소 여유 15 mm</text>
+<rect x="1260.0" y="220.0" width="430.0" height="160.0" rx="14" fill="#fff" stroke="#b45309" stroke-width="2.5" filter="url(#sh)"/>
+<text x="1284.0" y="268.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="26" fill="#b45309" font-weight="bold">② 채점</text>
+<text x="1284.0" y="310.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#0b1220">엔진이 계산한 정답과 비교</text>
+<text x="1284.0" y="346.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#b45309" font-weight="bold">정답 1.1 mm → 오차 13.9 mm</text>
+<rect x="1260.0" y="420.0" width="430.0" height="160.0" rx="14" fill="#fff" stroke="#6d28d9" stroke-width="2.5" filter="url(#sh)"/>
+<text x="1284.0" y="468.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="26" fill="#6d28d9" font-weight="bold">③ 고치기</text>
+<text x="1284.0" y="510.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#0b1220">오차가 줄어드는 쪽으로</text>
+<text x="1284.0" y="546.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#6d28d9" font-weight="bold">가중치 6,222개를 조금씩 수정</text>
+<rect x="780.0" y="420.0" width="430.0" height="160.0" rx="14" fill="#fff" stroke="#15803d" stroke-width="2.5" filter="url(#sh)"/>
+<text x="804.0" y="468.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="26" fill="#15803d" font-weight="bold">④ 반복</text>
+<text x="804.0" y="510.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#0b1220">설계 3,500건 × 600번</text>
+<text x="804.0" y="546.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#15803d" font-weight="bold">엘리스 GPU에서 54.5초</text>
+<line x1="1214.0" y1="300.0" x2="1256.0" y2="300.0" stroke="#94a3b8" stroke-width="3" marker-end="url(#m94a3b8)"/>
+<line x1="1475.0" y1="384.0" x2="1475.0" y2="416.0" stroke="#94a3b8" stroke-width="3" marker-end="url(#m94a3b8)"/>
+<line x1="1256.0" y1="500.0" x2="1214.0" y2="500.0" stroke="#94a3b8" stroke-width="3" marker-end="url(#m94a3b8)"/>
+<line x1="995.0" y1="416.0" x2="995.0" y2="384.0" stroke="#94a3b8" stroke-width="3" marker-end="url(#m94a3b8)"/>
+<line x1="790.0" y1="790.0" x2="1690.0" y2="790.0" stroke="#94a3b8" stroke-width="2"/>
+<line x1="790.0" y1="620.0" x2="790.0" y2="790.0" stroke="#94a3b8" stroke-width="2"/>
+<polyline points="790.0,636.5 805.0,654.9 820.0,670.8 835.0,684.6 850.0,696.6 865.0,706.9 880.0,715.9 895.0,723.7 910.0,730.5 925.0,736.3 940.0,741.4 955.0,745.8 970.0,749.6 985.0,753.0 1000.0,755.8 1015.0,758.3 1030.0,760.5 1045.0,762.3 1060.0,764.0 1075.0,765.4 1090.0,766.6 1105.0,767.6 1120.0,768.5 1135.0,769.3 1150.0,770.0 1165.0,770.6 1180.0,771.1 1195.0,771.6 1210.0,772.0 1225.0,772.3 1240.0,772.6 1255.0,772.9 1270.0,773.1 1285.0,773.3 1300.0,773.4 1315.0,773.6 1330.0,773.7 1345.0,773.8 1360.0,773.9 1375.0,774.0 1390.0,774.0 1405.0,774.1 1420.0,774.2 1435.0,774.2 1450.0,774.2 1465.0,774.3 1480.0,774.3 1495.0,774.3 1510.0,774.4 1525.0,774.4 1540.0,774.4 1555.0,774.4 1570.0,774.4 1585.0,774.4 1600.0,774.4 1615.0,774.4 1630.0,774.5 1645.0,774.5 1660.0,774.5 1675.0,774.5 1690.0,774.5" fill="none" stroke="#15803d" stroke-width="4"/>
+<text x="804.0" y="638.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569" font-weight="bold">오차</text>
+<text x="1690.0" y="818.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569" text-anchor="end">반복 횟수 →</text>
+<text x="1680.0" y="750.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#15803d" font-weight="bold" text-anchor="end">반복할수록 오차가 줄어 엔진 값에 가까워짐 (R² 0.98)</text>
+</svg>

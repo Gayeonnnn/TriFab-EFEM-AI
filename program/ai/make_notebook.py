@@ -47,8 +47,8 @@ os.makedirs(OUT, exist_ok=True)
 T_START = time.time()
 """)
 code("""
-# 1. 라이브러리 (없으면 주석을 풀어 설치)
-# !pip install -q torch pandas scikit-learn matplotlib
+# 1. 라이브러리 설치 · 불러오기 (엘리스 새 인스턴스에는 numpy도 없어서 함께 설치)
+%pip install -q numpy torch pandas scikit-learn matplotlib
 import numpy as np, pandas as pd
 import torch, torch.nn as nn
 import matplotlib
@@ -215,7 +215,7 @@ md("""
 ## 5. AI 최적 설계 탐색 (GPU) → 엔진으로 최종 확인
 AI에게 설계 조합 20만 개를 한 번에 물어보고, 아래 조건을 모두 만족하는 후보 중 점수가 좋은 10개를 뽑습니다.
 - 하중(FFU·로봇·LPM 무게, 로봇 반력)은 프로그램 기본값으로 고정하고, 배치 변수 7개 + 프로파일을 바꿔 봅니다.
-- 배치 검증 통과 확률 ≥ 0.9, 보강 후 구조 통과 확률 ≥ 0.9, 예측 최소 여유 ≥ 0.5 mm
+- 배치 검증 통과 확률 ≥ 0.9 (MLP · GBM 둘 다), 보강 후 구조 통과 확률 ≥ 0.9, 예측 최소 여유 ≥ 5 mm
 - 점수 = 리치 작게(40 %) + 최소 여유 크게(30 %) + 보강 후 최대 변위 작게(30 %)
 
 뽑힌 10개는 `engine/`(자동화 프로그램과 같은 계산 엔진)으로 다시 계산해 AI 예측이 맞는지 확인합니다.

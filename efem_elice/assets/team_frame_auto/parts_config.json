@@ -1,0 +1,52 @@
+{
+ "params": {
+  "robot": {
+   "flange_d": 313.1,
+   "swing_r": 796.2,
+   "folded_size.0": 857.9,
+   "folded_size.1": 599.1,
+   "folded_size.2": 1125.5,
+   "base_z": 0.0,
+   "hand_z0": 1121.4,
+   "top_z_z300": 1425.5
+  },
+  "aligner": {
+   "size.1": 406.1,
+   "size.2": 299.0,
+   "wafer_above_base": 299.0
+  },
+  "lpm": {
+   "size.0": 500.0,
+   "size.1": 562.0,
+   "size.2": 1386.0,
+   "top_z": 1386.0
+  },
+  "ll": {
+   "width": 336.0,
+   "depth": 441.0,
+   "wafer_center_depth": 294.0,
+   "wafer_z": 1100.0,
+   "wafer_above_base": 979.5
+  }
+ },
+ "files": {
+  "robot": {
+   "name": "2026-12-11 ATM_R9_ASSY_v1.stp",
+   "mesh": "robot_mesh.json",
+   "faces": 3390,
+   "raw_faces": 431923
+  },
+  "aligner": {
+   "name": "2026-10-16 wafer aligner assy final (1).stp",
+   "mesh": "aligner_mesh.json",
+   "faces": 5041,
+   "raw_faces": 142206
+  },
+  "lpm": {
+   "name": "LP-00-000_LoadPort_RV201F07N_base_r83.stp",
+   "mesh": "lpm_mesh.json",
+   "faces": 4436,
+   "raw_faces": 720512
+  }
+ }
+}

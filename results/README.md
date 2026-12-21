@@ -3,6 +3,13 @@
 `efem_elice/train_elice.ipynb`를 엘리스 AI Cloud(NVIDIA A100 80GB PCIe MIG 3g.40gb)에서 실행해 나온 결과입니다.
 실행 기록이 남은 노트북: [train_elice.ipynb](train_elice.ipynb)
 
+## 사용한 AI 모델
+
+**MLP 대리모델** (Multi-Layer Perceptron Surrogate Model, PyTorch) — 회귀 64-64 + 판정 128-128-64, 교차 확인 GBM.
+대표 모델 7종(선형·다항·KNN·SVR·랜덤 포레스트·GBM·MLP)을 같은 데이터로 비교해 선정했습니다 → [선정 근거](../docs/model_selection.md)
+
+[![대표 모델 7종 비교](../docs/model_compare.svg)](../docs/model_selection.md)
+
 ## 요약
 
 | 항목 | 결과 |

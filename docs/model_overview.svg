@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250">
+<title>TriFab EFEM AI 모델 — MLP 대리모델 (입력 · 구조 · 출력 · 예시)</title><defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b1220" flood-opacity=".10"/></filter>
+<marker id="m1d4ed8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="m15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="mb45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="m6d28d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+<marker id="mbe123c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1800.0" height="1250.0" rx="0" fill="#f4f6fa"/>
+<text x="60.0" y="70.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="40" fill="#0b1220" font-weight="bold">AI 모델 — MLP 대리모델</text>
+<text x="530.0" y="70.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#64748b">Multi-Layer Perceptron Surrogate Model · PyTorch</text>
+<text x="60.0" y="112.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="20" fill="#475569">EFEM 엔진(배치·간섭 검증 + 3D 보 FEM + 자동 보강)이 1건에 0.86초 걸리는 계산을 학습해, 같은 결과를 0.12 ms에 예측하는 신경망</text>
+<rect x="60.0" y="150.0" width="470.0" height="640.0" rx="14" fill="#fff" filter="url(#sh)"/>
+<text x="84.0" y="194.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#0b1220" font-weight="bold">입력 · 설계 변수 12개</text>
+<rect x="84.0" y="228.0" width="66.5" height="28.0" rx="14.0" fill="#1d4ed8"/>
+<text x="117.2" y="247.4" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">배치 7</text>
+<circle cx="94.0" cy="274.0" r="4" fill="#1d4ed8"/>
+<text x="108.0" y="280.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">로봇 리치</text>
+<text x="506.0" y="280.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">900–1100 mm</text>
+<circle cx="94.0" cy="305.0" r="4" fill="#1d4ed8"/>
+<text x="108.0" y="311.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">Z 스트로크</text>
+<text x="506.0" y="311.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">250–600 mm</text>
+<circle cx="94.0" cy="336.0" r="4" fill="#1d4ed8"/>
+<text x="108.0" y="342.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">트윈척</text>
+<text x="506.0" y="342.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">있음 / 없음</text>
+<circle cx="94.0" cy="367.0" r="4" fill="#1d4ed8"/>
+<text x="108.0" y="373.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">받침대 높이</text>
+<text x="506.0" y="373.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">0–300 mm</text>
+<circle cx="94.0" cy="398.0" r="4" fill="#1d4ed8"/>
+<text x="108.0" y="404.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">LPM 배치</text>
+<text x="506.0" y="404.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">왼쪽 / 오른쪽 / 분리</text>
+<circle cx="94.0" cy="429.0" r="4" fill="#1d4ed8"/>
+<text x="108.0" y="435.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">로드포트 높이</text>
+<text x="506.0" y="435.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">850–950 mm</text>
+<circle cx="94.0" cy="460.0" r="4" fill="#1d4ed8"/>
+<text x="108.0" y="466.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">얼라이너 위치</text>
+<text x="506.0" y="466.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">자동 / 왼쪽 / 오른쪽</text>
+<rect x="84.0" y="505.0" width="66.5" height="28.0" rx="14.0" fill="#b45309"/>
+<text x="117.2" y="524.4" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">구조 5</text>
+<circle cx="94.0" cy="551.0" r="4" fill="#b45309"/>
+<text x="108.0" y="557.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">FFU 무게</text>
+<text x="506.0" y="557.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">50–100 kg</text>
+<circle cx="94.0" cy="582.0" r="4" fill="#b45309"/>
+<text x="108.0" y="588.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">로봇 무게</text>
+<text x="506.0" y="588.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">40–120 kg</text>
+<circle cx="94.0" cy="613.0" r="4" fill="#b45309"/>
+<text x="108.0" y="619.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">로봇 반력</text>
+<text x="506.0" y="619.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">50–300 N</text>
+<circle cx="94.0" cy="644.0" r="4" fill="#b45309"/>
+<text x="108.0" y="650.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">LPM 무게</text>
+<text x="506.0" y="650.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">0–60 kg</text>
+<circle cx="94.0" cy="675.0" r="4" fill="#b45309"/>
+<text x="108.0" y="681.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">프레임 프로파일</text>
+<text x="506.0" y="681.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b" text-anchor="end">30×30 / 40×40</text>
+<rect x="600.0" y="150.0" width="600.0" height="640.0" rx="14" fill="#fff" filter="url(#sh)"/>
+<text x="624.0" y="194.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#0b1220" font-weight="bold">모델 구조</text>
+<rect x="750.0" y="172.0" width="211.7" height="28.0" rx="14.0" fill="#6d28d9"/>
+<text x="855.9" y="191.4" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">엘리스 A100 GPU에서 학습</text>
+<line x1="670.0" y1="240.0" x2="830.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="240.0" x2="830.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="240.0" x2="830.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="240.0" x2="830.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="240.0" x2="830.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="240.0" x2="830.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="240.0" x2="830.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="240.0" x2="830.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="278.8" x2="830.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="278.8" x2="830.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="278.8" x2="830.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="278.8" x2="830.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="278.8" x2="830.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="278.8" x2="830.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="278.8" x2="830.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="278.8" x2="830.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="317.5" x2="830.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="317.5" x2="830.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="317.5" x2="830.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="317.5" x2="830.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="317.5" x2="830.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="317.5" x2="830.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="317.5" x2="830.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="317.5" x2="830.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="356.2" x2="830.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="356.2" x2="830.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="356.2" x2="830.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="356.2" x2="830.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="356.2" x2="830.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="356.2" x2="830.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="356.2" x2="830.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="356.2" x2="830.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="395.0" x2="830.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="395.0" x2="830.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="395.0" x2="830.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="395.0" x2="830.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="395.0" x2="830.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="395.0" x2="830.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="395.0" x2="830.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="395.0" x2="830.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="433.8" x2="830.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="433.8" x2="830.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="433.8" x2="830.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="433.8" x2="830.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="433.8" x2="830.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="433.8" x2="830.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="433.8" x2="830.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="433.8" x2="830.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="472.5" x2="830.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="472.5" x2="830.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="472.5" x2="830.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="472.5" x2="830.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="472.5" x2="830.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="472.5" x2="830.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="472.5" x2="830.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="472.5" x2="830.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="511.2" x2="830.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="511.2" x2="830.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="511.2" x2="830.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="511.2" x2="830.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="511.2" x2="830.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="511.2" x2="830.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="511.2" x2="830.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="511.2" x2="830.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="550.0" x2="830.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="550.0" x2="830.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="550.0" x2="830.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="550.0" x2="830.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="550.0" x2="830.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="550.0" x2="830.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="550.0" x2="830.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="670.0" y1="550.0" x2="830.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="240.0" x2="990.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="240.0" x2="990.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="240.0" x2="990.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="240.0" x2="990.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="240.0" x2="990.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="240.0" x2="990.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="240.0" x2="990.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="240.0" x2="990.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="284.3" x2="990.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="284.3" x2="990.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="284.3" x2="990.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="284.3" x2="990.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="284.3" x2="990.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="284.3" x2="990.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="284.3" x2="990.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="284.3" x2="990.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="328.6" x2="990.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="328.6" x2="990.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="328.6" x2="990.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="328.6" x2="990.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="328.6" x2="990.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="328.6" x2="990.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="328.6" x2="990.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="328.6" x2="990.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="372.9" x2="990.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="372.9" x2="990.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="372.9" x2="990.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="372.9" x2="990.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="372.9" x2="990.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="372.9" x2="990.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="372.9" x2="990.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="372.9" x2="990.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="417.1" x2="990.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="417.1" x2="990.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="417.1" x2="990.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="417.1" x2="990.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="417.1" x2="990.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="417.1" x2="990.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="417.1" x2="990.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="417.1" x2="990.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="461.4" x2="990.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="461.4" x2="990.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="461.4" x2="990.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="461.4" x2="990.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="461.4" x2="990.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="461.4" x2="990.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="461.4" x2="990.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="461.4" x2="990.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="505.7" x2="990.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="505.7" x2="990.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="505.7" x2="990.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="505.7" x2="990.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="505.7" x2="990.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="505.7" x2="990.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="505.7" x2="990.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="505.7" x2="990.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="550.0" x2="990.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="550.0" x2="990.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="550.0" x2="990.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="550.0" x2="990.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="550.0" x2="990.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="550.0" x2="990.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="550.0" x2="990.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="830.0" y1="550.0" x2="990.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="240.0" x2="1130.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="240.0" x2="1130.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="240.0" x2="1130.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="240.0" x2="1130.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="240.0" x2="1130.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="240.0" x2="1130.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="240.0" x2="1130.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="240.0" x2="1130.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="284.3" x2="1130.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="284.3" x2="1130.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="284.3" x2="1130.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="284.3" x2="1130.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="284.3" x2="1130.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="284.3" x2="1130.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="284.3" x2="1130.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="284.3" x2="1130.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="328.6" x2="1130.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="328.6" x2="1130.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="328.6" x2="1130.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="328.6" x2="1130.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="328.6" x2="1130.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="328.6" x2="1130.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="328.6" x2="1130.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="328.6" x2="1130.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="372.9" x2="1130.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="372.9" x2="1130.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="372.9" x2="1130.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="372.9" x2="1130.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="372.9" x2="1130.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="372.9" x2="1130.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="372.9" x2="1130.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="372.9" x2="1130.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="417.1" x2="1130.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="417.1" x2="1130.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="417.1" x2="1130.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="417.1" x2="1130.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="417.1" x2="1130.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="417.1" x2="1130.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="417.1" x2="1130.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="417.1" x2="1130.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="461.4" x2="1130.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="461.4" x2="1130.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="461.4" x2="1130.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="461.4" x2="1130.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="461.4" x2="1130.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="461.4" x2="1130.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="461.4" x2="1130.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="461.4" x2="1130.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="505.7" x2="1130.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="505.7" x2="1130.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="505.7" x2="1130.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="505.7" x2="1130.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="505.7" x2="1130.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="505.7" x2="1130.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="505.7" x2="1130.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="505.7" x2="1130.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="550.0" x2="1130.0" y2="240.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="550.0" x2="1130.0" y2="284.3" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="550.0" x2="1130.0" y2="328.6" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="550.0" x2="1130.0" y2="372.9" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="550.0" x2="1130.0" y2="417.1" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="550.0" x2="1130.0" y2="461.4" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="550.0" x2="1130.0" y2="505.7" stroke="#c7d2fe" stroke-width="0.8"/>
+<line x1="990.0" y1="550.0" x2="1130.0" y2="550.0" stroke="#c7d2fe" stroke-width="0.8"/>
+<circle cx="670.0" cy="240.0" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="670.0" cy="278.8" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="670.0" cy="317.5" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="670.0" cy="356.2" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="670.0" cy="395.0" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="670.0" cy="433.8" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="670.0" cy="472.5" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="670.0" cy="511.2" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="670.0" cy="550.0" r="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="670.0" y="590.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="middle">입력 18칸</text>
+<text x="670.0" y="612.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="14" fill="#64748b" text-anchor="middle">(선택 항목은 원-핫)</text>
+<circle cx="830.0" cy="240.0" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="830.0" cy="284.3" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="830.0" cy="328.6" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="830.0" cy="372.9" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="830.0" y="423.1" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="22" fill="#64748b" font-weight="bold" text-anchor="middle">⋮</text>
+<circle cx="830.0" cy="461.4" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="830.0" cy="505.7" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="830.0" cy="550.0" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="830.0" y="590.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="middle">은닉층 64</text>
+<text x="830.0" y="612.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="14" fill="#64748b" text-anchor="middle">ReLU</text>
+<circle cx="990.0" cy="240.0" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="990.0" cy="284.3" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="990.0" cy="328.6" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="990.0" cy="372.9" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="990.0" y="423.1" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="22" fill="#64748b" font-weight="bold" text-anchor="middle">⋮</text>
+<circle cx="990.0" cy="461.4" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="990.0" cy="505.7" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<circle cx="990.0" cy="550.0" r="9" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="990.0" y="590.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="middle">은닉층 64</text>
+<text x="990.0" y="612.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="14" fill="#64748b" text-anchor="middle">ReLU</text>
+<circle cx="1130.0" cy="240.0" r="9" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1130.0" cy="284.3" r="9" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1130.0" cy="328.6" r="9" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1130.0" cy="372.9" r="9" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1130.0" cy="417.1" r="9" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1130.0" cy="461.4" r="9" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1130.0" cy="505.7" r="9" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1130.0" cy="550.0" r="9" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+<text x="1130.0" y="590.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="middle">출력 14</text>
+<text x="1130.0" y="612.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="14" fill="#64748b" text-anchor="middle">수치 예측</text>
+<rect x="624.0" y="640.0" width="552.0" height="58.0" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+<text x="640.0" y="665.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#1d4ed8" font-weight="bold">회귀 MLP 64-64</text>
+<text x="640.0" y="687.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#475569">가중치 6,222개 · 6가지 설정 중 검증 R² 최고 (0.9749)</text>
+<rect x="624.0" y="710.0" width="552.0" height="58.0" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="640.0" y="735.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="18" fill="#15803d" font-weight="bold">판정 MLP 128-128-64 → 3개</text>
+<text x="640.0" y="757.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#475569">통과 확률(0~1) · 배치 통과 / 보강 후 구조 통과 / 40×40 승급</text>
+<rect x="1270.0" y="150.0" width="470.0" height="640.0" rx="14" fill="#fff" filter="url(#sh)"/>
+<text x="1294.0" y="194.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#0b1220" font-weight="bold">출력 · 결과 17개</text>
+<rect x="1294.0" y="228.0" width="89.8" height="28.0" rx="14.0" fill="#94a3b8"/>
+<text x="1338.9" y="247.4" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">보강 전 8</text>
+<circle cx="1304.0" cy="274.0" r="4" fill="#94a3b8"/>
+<text x="1318.0" y="280.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">최소 여유 (mm)</text>
+<circle cx="1304.0" cy="304.0" r="4" fill="#94a3b8"/>
+<text x="1318.0" y="310.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">EFEM 깊이 (mm)</text>
+<circle cx="1304.0" cy="334.0" r="4" fill="#94a3b8"/>
+<text x="1318.0" y="340.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">ATM 왕복 시간 (s)</text>
+<circle cx="1304.0" cy="364.0" r="4" fill="#94a3b8"/>
+<text x="1318.0" y="370.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">프레임 최대 변위 (mm)</text>
+<circle cx="1304.0" cy="394.0" r="4" fill="#94a3b8"/>
+<text x="1318.0" y="400.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">FFU · 로봇 장착부 변위 (mm)</text>
+<circle cx="1304.0" cy="424.0" r="4" fill="#94a3b8"/>
+<text x="1318.0" y="430.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">최대 응력 (MPa)</text>
+<circle cx="1304.0" cy="454.0" r="4" fill="#94a3b8"/>
+<text x="1318.0" y="460.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">1차 고유진동수 (Hz)</text>
+<rect x="1294.0" y="500.0" width="128.0" height="28.0" rx="14.0" fill="#15803d"/>
+<text x="1358.0" y="519.4" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">자동 보강 후 6</text>
+<circle cx="1304.0" cy="546.0" r="4" fill="#15803d"/>
+<text x="1318.0" y="552.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">보강 부재 수 (개)</text>
+<circle cx="1304.0" cy="576.0" r="4" fill="#15803d"/>
+<text x="1318.0" y="582.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">최대 · FFU 변위 (mm)</text>
+<circle cx="1304.0" cy="606.0" r="4" fill="#15803d"/>
+<text x="1318.0" y="612.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">최대 응력 (MPa)</text>
+<circle cx="1304.0" cy="636.0" r="4" fill="#15803d"/>
+<text x="1318.0" y="642.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">1차 고유진동수 (Hz)</text>
+<circle cx="1304.0" cy="666.0" r="4" fill="#15803d"/>
+<text x="1318.0" y="672.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">프레임 중량 (kg)</text>
+<rect x="1294.0" y="712.0" width="66.5" height="28.0" rx="14.0" fill="#6d28d9"/>
+<text x="1327.2" y="731.4" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">판정 3</text>
+<circle cx="1304.0" cy="758.0" r="4" fill="#6d28d9"/>
+<text x="1318.0" y="764.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#0b1220">배치 검증 통과 · 보강 후 구조 통과 · 40×40 승급 필요</text>
+<line x1="536.0" y1="470.0" x2="594.0" y2="470.0" stroke="#1d4ed8" stroke-width="4" marker-end="url(#m1d4ed8)"/>
+<line x1="1206.0" y1="470.0" x2="1264.0" y2="470.0" stroke="#1d4ed8" stroke-width="4" marker-end="url(#m1d4ed8)"/>
+<rect x="60.0" y="830.0" width="1680.0" height="390.0" rx="14" fill="#fff" filter="url(#sh)"/>
+<text x="84.0" y="876.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#0b1220" font-weight="bold">예시 — 같은 설계를 엔진과 AI에 넣으면</text>
+<text x="84.0" y="910.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569">입력: 리치 1050 · Z 350 · 트윈척 · 받침대 150 · LPM 왼쪽 · 로드포트 900 · 얼라이너 자동 · FFU 70 kg · 로봇 70 kg · 반력 100 N · LPM 20 kg · 40×40</text>
+<rect x="84.0" y="942.0" width="800.0" height="36.0" rx="8" fill="#eef2f7"/>
+<text x="100.0" y="966.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569" font-weight="bold">항목</text>
+<text x="554.0" y="966.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569" font-weight="bold" text-anchor="end">엔진  1.11 s</text>
+<text x="724.0" y="966.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569" font-weight="bold" text-anchor="end">AI  0.12 ms</text>
+<text x="868.0" y="966.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569" font-weight="bold" text-anchor="end">차이</text>
+<text x="100.0" y="1003.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">최소 여유</text>
+<text x="554.0" y="1003.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="end">1.1 mm</text>
+<text x="724.0" y="1003.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#1d4ed8" font-weight="bold" text-anchor="end">1.114 mm</text>
+<text x="868.0" y="1003.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#15803d" text-anchor="end">+0.01</text>
+<rect x="84.0" y="1014.0" width="800.0" height="36.0" rx="0" fill="#f8fafc"/>
+<text x="100.0" y="1039.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">EFEM 깊이</text>
+<text x="554.0" y="1039.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="end">850 mm</text>
+<text x="724.0" y="1039.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#1d4ed8" font-weight="bold" text-anchor="end">849.69 mm</text>
+<text x="868.0" y="1039.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#15803d" text-anchor="end">-0.31</text>
+<text x="100.0" y="1075.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">FFU 변위 (보강 전)</text>
+<text x="554.0" y="1075.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="end">0.689 mm</text>
+<text x="724.0" y="1075.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#1d4ed8" font-weight="bold" text-anchor="end">0.683 mm</text>
+<text x="868.0" y="1075.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#15803d" text-anchor="end">-0.01</text>
+<rect x="84.0" y="1086.0" width="800.0" height="36.0" rx="0" fill="#f8fafc"/>
+<text x="100.0" y="1111.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">1차 고유진동수 (보강 전)</text>
+<text x="554.0" y="1111.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="end">4.23 Hz</text>
+<text x="724.0" y="1111.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#1d4ed8" font-weight="bold" text-anchor="end">4.232 Hz</text>
+<text x="868.0" y="1111.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#15803d" text-anchor="end">+0.00</text>
+<rect x="914.0" y="942.0" width="800.0" height="36.0" rx="8" fill="#eef2f7"/>
+<text x="930.0" y="966.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569" font-weight="bold">항목</text>
+<text x="1384.0" y="966.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569" font-weight="bold" text-anchor="end">엔진  1.11 s</text>
+<text x="1554.0" y="966.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569" font-weight="bold" text-anchor="end">AI  0.12 ms</text>
+<text x="1698.0" y="966.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569" font-weight="bold" text-anchor="end">차이</text>
+<text x="930.0" y="1003.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">보강 부재 수</text>
+<text x="1384.0" y="1003.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="end">5 개</text>
+<text x="1554.0" y="1003.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#1d4ed8" font-weight="bold" text-anchor="end">5.03 개</text>
+<text x="1698.0" y="1003.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#15803d" text-anchor="end">+0.03</text>
+<rect x="914.0" y="1014.0" width="800.0" height="36.0" rx="0" fill="#f8fafc"/>
+<text x="930.0" y="1039.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">1차 고유진동수 (보강 후)</text>
+<text x="1384.0" y="1039.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="end">11.07 Hz</text>
+<text x="1554.0" y="1039.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#1d4ed8" font-weight="bold" text-anchor="end">11.04 Hz</text>
+<text x="1698.0" y="1039.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#15803d" text-anchor="end">-0.03</text>
+<text x="930.0" y="1075.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">최대 응력 (보강 후)</text>
+<text x="1384.0" y="1075.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="end">7.14 MPa</text>
+<text x="1554.0" y="1075.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#1d4ed8" font-weight="bold" text-anchor="end">7.147 MPa</text>
+<text x="1698.0" y="1075.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#15803d" text-anchor="end">+0.01</text>
+<rect x="914.0" y="1086.0" width="800.0" height="36.0" rx="0" fill="#f8fafc"/>
+<text x="930.0" y="1111.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">프레임 중량 (보강 후)</text>
+<text x="1384.0" y="1111.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="end">66.13 kg</text>
+<text x="1554.0" y="1111.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="17" fill="#1d4ed8" font-weight="bold" text-anchor="end">66.22 kg</text>
+<text x="1698.0" y="1111.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#15803d" text-anchor="end">+0.09</text>
+<text x="84.0" y="1170.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">AI는 20만 개 후보를 빠르게 줄이는 데 쓰고, 최종 합격 판정과 숫자는 항상 엔진(역기구학 340자세 · 3D 보 FEM)이 다시 계산한 값을 씁니다.</text>
+<text x="84.0" y="1198.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b">이 설계는 최소 여유 1.1 mm로 합격 경계에 있어 AI 판정 확률이 0.39로 낮게 나옵니다 → 경계 근처는 엔진 판정이 필요한 이유.</text>
+</svg>

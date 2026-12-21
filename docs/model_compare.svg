@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900">
+<title>TriFab EFEM AI 모델 선정 — 대표 모델 7종 비교</title><defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b1220" flood-opacity=".10"/></filter>
+<marker id="m1d4ed8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="m15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="mb45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="m6d28d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+<marker id="mbe123c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1800.0" height="900.0" rx="0" fill="#f4f6fa"/>
+<text x="60.0" y="70.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="40" fill="#0b1220" font-weight="bold">왜 MLP인가 — 대표 모델 7종 비교</text>
+<text x="60.0" y="110.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="20" fill="#475569">같은 dataset.csv 5,000건 · 같은 시험 1,000건 · 같은 입력 변환으로 측정 (efem_elice/model_compare.py)</text>
+<rect x="40.0" y="140.0" width="1720.0" height="48.0" rx="10" fill="#e2e8f0"/>
+<text x="60.0" y="171.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold">모델</text>
+<text x="450.0" y="171.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold">수치 예측 R² 평균 (14개)</text>
+<text x="750.0" y="171.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold">최소 여유 평균 오차</text>
+<text x="1030.0" y="171.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold">배치 판정 정확도</text>
+<text x="1280.0" y="171.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold">20만 건 예측 시간</text>
+<text x="1560.0" y="171.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold">모델 수 · 크기</text>
+<text x="1526.0" y="171.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="14" fill="#0b1220"></text>
+<rect x="40.0" y="200.0" width="1720.0" height="82.0" rx="14" fill="#fff" stroke="#dbe2ea" stroke-width="1"/>
+<text x="60.0" y="236.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">선형 회귀</text>
+<text x="60.0" y="264.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b">Ridge</text>
+<rect x="450.0" y="222.0" width="250.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="450.0" y="222.0" width="78.0" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="450.0" y="266.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">0.794  (최저 0.20)</text>
+<rect x="750.0" y="222.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="750.0" y="222.0" width="12.2" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="750.0" y="266.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">24.6 mm</text>
+<rect x="1030.0" y="222.0" width="200.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1030.0" y="222.0" width="32.0" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1030.0" y="266.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">83.2 %</text>
+<rect x="1280.0" y="222.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1280.0" y="222.0" width="205.5" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1280.0" y="266.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">0.03 s</text>
+<text x="1560.0" y="236.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220" font-weight="bold">4개</text>
+<text x="1560.0" y="264.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#64748b">3 KB</text>
+<text x="1735.0" y="250.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="30" fill="#15803d" font-weight="bold" text-anchor="middle">✓</text>
+<rect x="40.0" y="292.0" width="1720.0" height="82.0" rx="14" fill="#fff" stroke="#dbe2ea" stroke-width="1"/>
+<text x="60.0" y="328.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">다항 회귀 2차</text>
+<text x="60.0" y="356.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b">Polynomial</text>
+<rect x="450.0" y="314.0" width="250.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="450.0" y="314.0" width="182.0" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="450.0" y="358.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">0.918  (최저 0.55)</text>
+<rect x="750.0" y="314.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="750.0" y="314.0" width="112.1" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="750.0" y="358.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">13.3 mm</text>
+<rect x="1030.0" y="314.0" width="200.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1030.0" y="314.0" width="167.0" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1030.0" y="358.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">96.7 %</text>
+<rect x="1280.0" y="314.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1280.0" y="314.0" width="126.3" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1280.0" y="358.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">0.87 s</text>
+<text x="1560.0" y="328.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220" font-weight="bold">4개</text>
+<text x="1560.0" y="356.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#64748b">21 KB</text>
+<text x="1735.0" y="342.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="30" fill="#15803d" font-weight="bold" text-anchor="middle">✓</text>
+<rect x="40.0" y="384.0" width="1720.0" height="82.0" rx="14" fill="#fff" stroke="#dbe2ea" stroke-width="1"/>
+<text x="60.0" y="420.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">K-최근접 이웃</text>
+<text x="60.0" y="448.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b">KNN</text>
+<rect x="450.0" y="406.0" width="250.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="450.0" y="406.0" width="65.4" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="450.0" y="450.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">0.779  (최저 0.36)</text>
+<rect x="750.0" y="406.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="750.0" y="406.0" width="132.3" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="750.0" y="450.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">11.0 mm</text>
+<rect x="1030.0" y="406.0" width="200.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1030.0" y="406.0" width="106.0" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1030.0" y="450.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">90.6 %</text>
+<rect x="1280.0" y="406.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1280.0" y="406.0" width="101.4" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1280.0" y="450.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">2.54 s</text>
+<text x="1560.0" y="420.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220" font-weight="bold">2개</text>
+<text x="1560.0" y="448.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#64748b">1.5 MB</text>
+<text x="1735.0" y="434.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="30" fill="#be123c" font-weight="bold" text-anchor="middle">✗</text>
+<rect x="40.0" y="476.0" width="1720.0" height="82.0" rx="14" fill="#fff" stroke="#dbe2ea" stroke-width="1"/>
+<text x="60.0" y="512.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">서포트 벡터 회귀</text>
+<text x="60.0" y="540.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b">SVR</text>
+<rect x="450.0" y="498.0" width="250.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="450.0" y="498.0" width="189.2" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="450.0" y="542.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">0.927  (최저 0.63)</text>
+<rect x="750.0" y="498.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="750.0" y="498.0" width="139.4" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="750.0" y="542.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">10.2 mm</text>
+<rect x="1030.0" y="498.0" width="200.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1030.0" y="498.0" width="155.0" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1030.0" y="542.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">95.5 %</text>
+<rect x="1280.0" y="498.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1280.0" y="498.0" width="8.0" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1280.0" y="542.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">148 s</text>
+<text x="1560.0" y="512.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#be123c" font-weight="bold">17개</text>
+<text x="1560.0" y="540.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#be123c">6.3 MB</text>
+<text x="1735.0" y="526.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="30" fill="#be123c" font-weight="bold" text-anchor="middle">✗</text>
+<rect x="40.0" y="568.0" width="1720.0" height="82.0" rx="14" fill="#fff" stroke="#dbe2ea" stroke-width="1"/>
+<text x="60.0" y="604.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">랜덤 포레스트</text>
+<text x="60.0" y="632.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b">RF</text>
+<rect x="450.0" y="590.0" width="250.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="450.0" y="590.0" width="150.2" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="450.0" y="634.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">0.880  (최저 0.27)</text>
+<rect x="750.0" y="590.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="750.0" y="590.0" width="25.9" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="750.0" y="634.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">23.1 mm</text>
+<rect x="1030.0" y="590.0" width="200.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1030.0" y="590.0" width="178.0" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1030.0" y="634.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">97.8 %</text>
+<rect x="1280.0" y="590.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1280.0" y="590.0" width="91.8" height="16.0" rx="8" fill="#94a3b8"/>
+<text x="1280.0" y="634.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">3.84 s</text>
+<text x="1560.0" y="604.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220" font-weight="bold">2개</text>
+<text x="1560.0" y="632.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#be123c">176.9 MB</text>
+<text x="1735.0" y="618.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="30" fill="#be123c" font-weight="bold" text-anchor="middle">✗</text>
+<rect x="40.0" y="660.0" width="1720.0" height="82.0" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="60.0" y="696.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">그래디언트 부스팅</text>
+<text x="60.0" y="724.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b">GBM</text>
+<rect x="253.6" y="674.0" width="117.4" height="26.0" rx="13.0" fill="#15803d"/>
+<text x="312.2" y="692.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">판정 교차 확인</text>
+<rect x="450.0" y="682.0" width="250.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="450.0" y="682.0" width="240.3" height="16.0" rx="8" fill="#15803d"/>
+<text x="450.0" y="726.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">0.988  (최저 0.95)</text>
+<rect x="750.0" y="682.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="750.0" y="682.0" width="191.9" height="16.0" rx="8" fill="#15803d"/>
+<text x="750.0" y="726.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">4.3 mm</text>
+<rect x="1030.0" y="682.0" width="200.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1030.0" y="682.0" width="190.0" height="16.0" rx="8" fill="#15803d"/>
+<text x="1030.0" y="726.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">99.0 %</text>
+<rect x="1280.0" y="682.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1280.0" y="682.0" width="78.7" height="16.0" rx="8" fill="#15803d"/>
+<text x="1280.0" y="726.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#be123c" font-weight="bold">6.75 s</text>
+<text x="1560.0" y="696.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#be123c" font-weight="bold">17개</text>
+<text x="1560.0" y="724.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#be123c">4.9 MB</text>
+<text x="1735.0" y="710.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="30" fill="#be123c" font-weight="bold" text-anchor="middle">✗</text>
+<rect x="40.0" y="752.0" width="1720.0" height="82.0" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" filter="url(#sh)"/>
+<text x="60.0" y="788.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">다층 퍼셉트론</text>
+<text x="60.0" y="816.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#64748b">MLP</text>
+<rect x="211.6" y="766.0" width="46.0" height="26.0" rx="13.0" fill="#1d4ed8"/>
+<text x="234.6" y="784.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">채택</text>
+<rect x="450.0" y="774.0" width="250.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="450.0" y="774.0" width="233.8" height="16.0" rx="8" fill="#1d4ed8"/>
+<text x="450.0" y="818.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">0.981  (최저 0.89)</text>
+<rect x="750.0" y="774.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="750.0" y="774.0" width="187.4" height="16.0" rx="8" fill="#1d4ed8"/>
+<text x="750.0" y="818.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">4.8 mm</text>
+<rect x="1030.0" y="774.0" width="200.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1030.0" y="774.0" width="160.0" height="16.0" rx="8" fill="#1d4ed8"/>
+<text x="1030.0" y="818.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">96.0 %</text>
+<rect x="1280.0" y="774.0" width="230.0" height="16.0" rx="8" fill="#e2e8f0"/>
+<rect x="1280.0" y="774.0" width="160.4" height="16.0" rx="8" fill="#1d4ed8"/>
+<text x="1280.0" y="818.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="18" fill="#0b1220" font-weight="bold">0.20 s</text>
+<text x="1560.0" y="788.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220" font-weight="bold">2개</text>
+<text x="1560.0" y="816.0" font-family="Consolas,'D2Coding','Malgun Gothic','Noto Sans Mono CJK KR',monospace" font-size="16" fill="#64748b">131 KB</text>
+<text x="1735.0" y="802.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="30" fill="#15803d" font-weight="bold" text-anchor="middle">✓</text>
+<text x="1735.0" y="171.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold" text-anchor="middle">탑재</text>
+<text x="60.0" y="858.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#475569">막대가 길수록 좋음 (오차·시간은 짧을수록 막대가 김) · 빨간 숫자 = 기준 미달: R² 0.95 · 최소 여유 오차 5 mm · 정확도 95 % · 20만 건 1초 · 탑재 = 프로그램이 numpy만으로 계산 가능</text>
+<text x="60.0" y="884.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#64748b">내 PC CPU 2코어 측정, sklearn 기본 설정. 엘리스 A100에서는 MLP 20만 건 탐색 0.21 s (회귀 + 판정 + GBM 교차 확인 포함). 학습 시간: MLP 22 s(CPU) / 54.5 s(GPU, 600 epoch 회귀 + 판정).</text>
+</svg>

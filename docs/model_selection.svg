@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="820" viewBox="0 0 1800 820">
+<title>TriFab EFEM AI 모델 선정 흐름</title><defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b1220" flood-opacity=".10"/></filter>
+<marker id="m1d4ed8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="m15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="mb45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="m6d28d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+<marker id="mbe123c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1800.0" height="820.0" rx="0" fill="#f4f6fa"/>
+<text x="60.0" y="70.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="40" fill="#0b1220" font-weight="bold">모델 선정 흐름 — 4가지 조건으로 거르기</text>
+<text x="60.0" y="110.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="20" fill="#475569">AI가 해야 하는 일: ① 정밀하게 맞히고 ② 17개 결과를 한 번에 ③ 20만 개 설계를 1초 안에 ④ 설계 프로그램 안에서 바로 계산</text>
+<rect x="60.0" y="160.0" width="300.0" height="330.0" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2" filter="url(#sh)"/>
+<text x="80.0" y="198.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#94a3b8" font-weight="bold">후보 7종</text>
+<text x="80.0" y="234.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">선형 회귀 (Ridge)</text>
+<text x="80.0" y="264.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">다항 회귀 2차</text>
+<text x="80.0" y="294.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">KNN</text>
+<text x="80.0" y="324.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">SVR</text>
+<text x="80.0" y="354.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">랜덤 포레스트</text>
+<text x="80.0" y="384.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">GBM</text>
+<text x="80.0" y="414.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">MLP</text>
+<line x1="368.0" y1="325.0" x2="412.0" y2="325.0" stroke="#1d4ed8" stroke-width="4" marker-end="url(#m1d4ed8)"/>
+<rect x="420.0" y="160.0" width="300.0" height="330.0" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="2" filter="url(#sh)"/>
+<text x="440.0" y="198.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="22" fill="#1d4ed8" font-weight="bold">① 정밀도</text>
+<text x="440.0" y="226.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569">R² ≥ 0.95, 최소 여유 오차 ≤ 5 mm</text>
+<line x1="440.0" y1="240.0" x2="700.0" y2="240.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="440.0" y="272.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#be123c">Ridge 0.79 · 24.6 mm ✗</text>
+<text x="440.0" y="302.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#be123c">다항 0.92 · 13.3 mm ✗</text>
+<text x="440.0" y="332.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#be123c">KNN 0.78 · 11.0 mm ✗</text>
+<text x="440.0" y="362.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#be123c">SVR 0.93 · 10.2 mm ✗</text>
+<text x="440.0" y="392.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#be123c">RF 0.88 · 23.1 mm ✗</text>
+<text x="440.0" y="422.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#15803d" font-weight="bold">GBM 0.988 · 4.3 mm ✓</text>
+<text x="440.0" y="452.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#15803d" font-weight="bold">MLP 0.981 · 4.8 mm ✓</text>
+<line x1="718.0" y1="325.0" x2="762.0" y2="325.0" stroke="#1d4ed8" stroke-width="4" marker-end="url(#m1d4ed8)"/>
+<rect x="770.0" y="160.0" width="300.0" height="330.0" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="2" filter="url(#sh)"/>
+<text x="790.0" y="198.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="22" fill="#1d4ed8" font-weight="bold">② ③ 속도 · 동시 출력</text>
+<text x="790.0" y="226.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569">20만 건 ≤ 1 s, 모델 수 적게</text>
+<line x1="790.0" y1="240.0" x2="1050.0" y2="240.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="790.0" y="272.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#be123c">GBM 6.8 s · 모델 17개 ✗</text>
+<text x="790.0" y="302.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#15803d" font-weight="bold">MLP 0.20 s · 모델 2개 ✓</text>
+<text x="790.0" y="332.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220"></text>
+<text x="790.0" y="362.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569">MLP는 출력 17개를</text>
+<text x="790.0" y="392.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569">모델 2개로 한 번에 계산</text>
+<line x1="1068.0" y1="325.0" x2="1112.0" y2="325.0" stroke="#1d4ed8" stroke-width="4" marker-end="url(#m1d4ed8)"/>
+<rect x="1120.0" y="160.0" width="300.0" height="330.0" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="2" filter="url(#sh)"/>
+<text x="1140.0" y="198.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="22" fill="#1d4ed8" font-weight="bold">④ 프로그램 탑재</text>
+<text x="1140.0" y="226.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569">PyTorch 없이 numpy로 계산</text>
+<line x1="1140.0" y1="240.0" x2="1400.0" y2="240.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="1140.0" y="272.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#15803d" font-weight="bold">MLP 가중치 행렬 7개 ✓</text>
+<text x="1140.0" y="302.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569">→ efem_ai_model.json</text>
+<text x="1140.0" y="332.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220"></text>
+<text x="1140.0" y="362.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569">GBM: 트리 1,700개를</text>
+<text x="1140.0" y="392.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569">옮겨야 함 (5 MB)</text>
+<line x1="1418.0" y1="325.0" x2="1462.0" y2="325.0" stroke="#15803d" stroke-width="4" marker-end="url(#m15803d)"/>
+<rect x="1470.0" y="160.0" width="270.0" height="330.0" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" filter="url(#sh)"/>
+<text x="1490.0" y="202.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="28" fill="#1d4ed8" font-weight="bold">채택: MLP</text>
+<text x="1490.0" y="244.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220" font-weight="bold">회귀 64-64 + 판정 128-128-64</text>
+<text x="1490.0" y="274.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">· 프로그램 AI 예측 탭</text>
+<text x="1490.0" y="304.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">· [AI로 최적 규격 찾기]</text>
+<text x="1490.0" y="334.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#0b1220">· 20만 개 GPU 탐색</text>
+<rect x="1490.0" y="380.0" width="154.4" height="28.0" rx="14.0" fill="#15803d"/>
+<text x="1567.2" y="399.4" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">GBM은 버리지 않음</text>
+<text x="1490.0" y="440.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569">배치 판정은 GBM이 더 정확 (99.0 %)</text>
+<text x="1490.0" y="466.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569">→ MLP·GBM 둘 다 0.9 이상만 후보</text>
+<line x1="1605.0" y1="496.0" x2="1605.0" y2="532.0" stroke="#15803d" stroke-width="4" marker-end="url(#m15803d)"/>
+<rect x="60.0" y="540.0" width="1680.0" height="230.0" rx="14" fill="#fff" stroke="#15803d" stroke-width="2" filter="url(#sh)"/>
+<text x="84.0" y="584.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#15803d" font-weight="bold">최종 판정은 엔진 — AI는 후보를 좁히는 역할</text>
+<rect x="84.0" y="614.0" width="370.0" height="120.0" rx="12" fill="#f8fafc" stroke="#dbe2ea" stroke-width="1.5"/>
+<text x="102.0" y="658.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">20만 개 설계</text>
+<text x="102.0" y="692.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#475569">AI 예측 0.21 s (GPU)</text>
+<line x1="460.0" y1="674.0" x2="496.0" y2="674.0" stroke="#15803d" stroke-width="3" marker-end="url(#m15803d)"/>
+<rect x="502.0" y="614.0" width="370.0" height="120.0" rx="12" fill="#f8fafc" stroke="#dbe2ea" stroke-width="1.5"/>
+<text x="520.0" y="658.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">조건 만족 1,443개</text>
+<text x="520.0" y="692.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#475569">MLP·GBM 통과 확률 ≥ 0.9,</text>
+<text x="520.0" y="716.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#475569">예측 여유 ≥ 5 mm</text>
+<line x1="878.0" y1="674.0" x2="914.0" y2="674.0" stroke="#15803d" stroke-width="3" marker-end="url(#m15803d)"/>
+<rect x="920.0" y="614.0" width="370.0" height="120.0" rx="12" fill="#f8fafc" stroke="#dbe2ea" stroke-width="1.5"/>
+<text x="938.0" y="658.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">상위 10개</text>
+<text x="938.0" y="692.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#475569">리치 · 여유 · 보강 후 변위 점수</text>
+<line x1="1296.0" y1="674.0" x2="1332.0" y2="674.0" stroke="#15803d" stroke-width="3" marker-end="url(#m15803d)"/>
+<rect x="1338.0" y="614.0" width="370.0" height="120.0" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="1356.0" y="658.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#0b1220" font-weight="bold">엔진 재계산 10/10 통과</text>
+<text x="1356.0" y="692.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="15" fill="#475569">역기구학 340자세 · 3D 보 FEM · 0.1 mm 단위</text>
+</svg>

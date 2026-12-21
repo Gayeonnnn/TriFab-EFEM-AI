@@ -5,10 +5,7 @@
 
 ## 사용한 AI 모델
 
-**MLP 대리모델** (Multi-Layer Perceptron Surrogate Model, PyTorch) — 회귀 64-64 + 판정 128-128-64, 교차 확인 GBM.
-대표 모델 7종(선형·다항·KNN·SVR·랜덤 포레스트·GBM·MLP)을 같은 데이터로 비교해 선정했습니다 → [선정 근거](../docs/model_selection.md)
-
-[![대표 모델 7종 비교](../docs/model_compare.svg)](../docs/model_selection.md)
+**MLP(다층 퍼셉트론)** — 정확하고(R² 0.98), 빠르고(20만 건 0.2초), 프로그램에 바로 넣을 수 있어 선정 → [선정 이유](../docs/model_selection.md)
 
 ## 요약
 

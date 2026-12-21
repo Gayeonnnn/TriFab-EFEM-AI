@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="880" viewBox="0 0 1800 880">
+<title>왜 GPU(AI)로 고르고 엔진으로 확인하나</title><defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b1220" flood-opacity=".10"/></filter>
+<marker id="m1d4ed8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="m15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="mb45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="m6d28d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+<marker id="mbe123c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1800.0" height="880.0" rx="0" fill="#f4f6fa"/>
+<text x="60.0" y="72.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="38" fill="#0b1220" font-weight="bold">왜 AI(GPU)로 고르고, 마지막 10개는 엔진으로 확인하나?</text>
+<text x="60.0" y="112.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="21" fill="#475569">AI는 “빠른 예측”, 엔진은 “정확한 계산” — 각자 잘하는 일만 맡깁니다</text>
+<rect x="60.0" y="160.0" width="1080.0" height="330.0" rx="14" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+<text x="90.0" y="204.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#6d28d9" font-weight="bold">① AI (MLP) · 엘리스 GPU</text>
+<text x="90.0" y="234.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569">빠르게 걸러 내기 — 예측값</text>
+<rect x="1180.0" y="160.0" width="560.0" height="330.0" rx="14" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+<text x="1210.0" y="204.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#15803d" font-weight="bold">② 엔진 · 물리 계산</text>
+<text x="1210.0" y="234.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="17" fill="#475569">정확하게 확정하기 — 실제 계산값</text>
+<rect x="90.0" y="265.0" width="300.0" height="190.0" rx="14" fill="#fff" stroke="#6d28d9" stroke-width="2" filter="url(#sh)"/>
+<text x="112.0" y="315.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="23" fill="#0b1220" font-weight="bold">설계 20만 개</text>
+<text x="112.0" y="352.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569">전부 AI로 예측</text>
+<text x="112.0" y="422.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="34" fill="#6d28d9" font-weight="bold">0.2초</text>
+<line x1="396.0" y1="360.0" x2="412.0" y2="360.0" stroke="#6d28d9" stroke-width="4" marker-end="url(#m6d28d9)"/>
+<rect x="420.0" y="265.0" width="300.0" height="190.0" rx="14" fill="#fff" stroke="#6d28d9" stroke-width="2" filter="url(#sh)"/>
+<text x="442.0" y="315.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="23" fill="#0b1220" font-weight="bold">조건 만족 1,443개</text>
+<text x="442.0" y="352.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569">통과 확률 ≥ 0.9 · 여유 ≥ 5 mm</text>
+<line x1="726.0" y1="360.0" x2="742.0" y2="360.0" stroke="#6d28d9" stroke-width="4" marker-end="url(#m6d28d9)"/>
+<rect x="760.0" y="265.0" width="300.0" height="190.0" rx="14" fill="#fff" stroke="#6d28d9" stroke-width="2" filter="url(#sh)"/>
+<text x="782.0" y="315.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="23" fill="#0b1220" font-weight="bold">상위 10개</text>
+<text x="782.0" y="352.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569">점수 높은 순</text>
+<line x1="1066.0" y1="360.0" x2="1172.0" y2="360.0" stroke="#6d28d9" stroke-width="4" marker-end="url(#m6d28d9)"/>
+<rect x="1210.0" y="265.0" width="500.0" height="190.0" rx="14" fill="#fff" stroke="#15803d" stroke-width="2" filter="url(#sh)"/>
+<text x="1232.0" y="315.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="23" fill="#0b1220" font-weight="bold">엔진으로 다시 계산</text>
+<text x="1232.0" y="352.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="16" fill="#475569">340자세 간섭 · 3D 보 FEM</text>
+<text x="1232.0" y="422.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="34" fill="#15803d" font-weight="bold">약 9초</text>
+<text x="1460.0" y="422.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="22" fill="#15803d" font-weight="bold">10개 모두 통과 ✓</text>
+<text x="60.0" y="540.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="26" fill="#0b1220" font-weight="bold">끝까지 한 가지만 쓰면?</text>
+<rect x="60.0" y="570.0" width="540.0" height="290.0" rx="14" fill="#fff1f2" stroke="#be123c" stroke-width="2" filter="url(#sh)"/>
+<text x="88.0" y="622.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#0b1220" font-weight="bold">AI만 끝까지</text>
+<text x="572.0" y="626.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="36" fill="#be123c" font-weight="bold" text-anchor="end">0.2초</text>
+<text x="88.0" y="690.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">빠르지만 결과가 ‘예측값’</text>
+<text x="88.0" y="734.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">여유 오차 약 5 mm · 판정 96 % 정확</text>
+<text x="88.0" y="778.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">경계 근처 설계는 틀릴 수 있음</text>
+<text x="88.0" y="822.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#be123c" font-weight="bold">→ 설계값으로 그대로 못 씀</text>
+<rect x="630.0" y="570.0" width="540.0" height="290.0" rx="14" fill="#fff1f2" stroke="#be123c" stroke-width="2" filter="url(#sh)"/>
+<text x="658.0" y="622.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#0b1220" font-weight="bold">엔진만 끝까지</text>
+<text x="1142.0" y="626.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="36" fill="#be123c" font-weight="bold" text-anchor="end">약 2일</text>
+<text x="658.0" y="690.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">정확하지만 1건 0.86초</text>
+<text x="658.0" y="734.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">20만 개 × 0.86초 = 약 48시간</text>
+<text x="658.0" y="778.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">엔진은 설계마다 다른 계산이라</text>
+<text x="658.0" y="822.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">GPU로 한꺼번에 못 돌림</text>
+<rect x="1200.0" y="570.0" width="540.0" height="290.0" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="3" filter="url(#sh)"/>
+<text x="1228.0" y="622.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="24" fill="#0b1220" font-weight="bold">AI + 엔진 (우리 방법)</text>
+<text x="1712.0" y="626.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="36" fill="#15803d" font-weight="bold" text-anchor="end">약 10초</text>
+<text x="1228.0" y="690.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">AI가 20만 → 10개로 좁히고</text>
+<text x="1228.0" y="734.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">엔진이 10개를 정확히 계산</text>
+<text x="1228.0" y="778.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#0b1220">빠르고 + 결과는 실제 계산값</text>
+<text x="1228.0" y="822.0" font-family="'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif" font-size="19" fill="#15803d" font-weight="bold">→ 바로 설계에 사용</text>
+</svg>
